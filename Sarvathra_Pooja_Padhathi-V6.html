@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>సర్వత్ర పూజ విధానం | Sarvatra Pūjā Vidhānaṁ</title>
+    <style>
+        :root {
+            --brand: #2f60ff;
+            --brand-2: #0f3057;
+            --accent: #00bcd4;
+            --ink: #222;
+            --muted: #6b7280;
+            --bg: #f7f8fb;
+            --card: #ffffff;
+            --success-bg: #e8f5e9;
+            --success-border: #c8e6c9;
+        }
+        html, body { height: 100%; }
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+            line-height: 1.6; color: var(--ink); background: var(--bg); margin: 0; padding: 24px;
+        }
+        .container { max-width: 940px; margin: auto; background: var(--card); padding: 22px 26px; border-radius: 16px; box-shadow: 0 10px 30px rgba(10, 18, 50, 0.08); }
+        .header { display: flex; gap: 16px; align-items: center; justify-content: space-between; border-bottom: 1px solid #eef0f4; padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand h1 { font-size: 1.5rem; color: var(--brand-2); margin: 0; font-weight: 700; line-height: 1.2; }
+        .brand h1 .transliteration-title { font-size: 0.8rem; color: var(--muted); font-style: italic; font-weight: 500; display: block; }
+        .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .lang-toggle button { border: 2px solid var(--brand); color: var(--brand); background: #fff; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+        .lang-toggle button.active { background: var(--brand); color: #fff; }
+        .lang-toggle button:hover:not(.active) { background: #eef3ff; }
+        .control-btn { background: #111827; color: #fff; border: none; padding: 9px 12px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+        .control-btn:hover { filter: brightness(1.08); }
+        .muted { color: var(--muted); }
+        .prayer-content { display: none; }
+        .prayer-content.active { display: block; }
+        h2, h3 { color: var(--brand-2); border-bottom: 1px dashed #e5e7eb; padding-bottom: 8px; margin-top: 28px; }
+        h3 .transliteration-header { font-size: 0.85em; color: var(--muted); font-style: italic; font-weight: 500; }
+        .section-intro { font-style: italic; color: var(--muted); margin-top: -10px; padding-bottom: 10px; text-align: center; }
+        .prayer-item { margin: 16px 0 18px; padding: 14px 16px; border-left: 4px solid var(--brand); background: #fafcff; border-radius: 0 12px 12px 0; }
+        .original-lang { font-size: 1.18rem; font-weight: 500; margin: 0 0 8px 0; line-height: 1.75; }
+        .transliteration { font-size: 1rem; font-style: italic; color: #4b5563; margin: 0 0 10px 0; }
+        .meaning { display: none; font-size: 0.98rem; color: #235b24; background: var(--success-bg); padding: 10px 12px; border-radius: 8px; margin-top: 10px; border: 1px solid var(--success-border); }
+        .meaning p { margin: 0; }
+        .meaning strong { color: #174f17; }
+        .show-meanings .meaning { display: block; }
+        .meaning-toggle { display: flex; align-items: center; gap: 8px; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { display: none; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background-color: #c7cbd6; transition: .25s; border-radius: 28px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .25s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--brand); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,.55); }
+        .modal-content { background: #fff; margin: 5% auto; padding: 20px 25px; width: 90%; max-width: 720px; border-radius: 14px; box-shadow: 0 20px 60px rgba(3, 7, 18, 0.35); }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #eef0f4; padding-bottom: 8px; margin-bottom: 12px; }
+        .modal-header h2 { margin: 0; border: none; }
+        .modal-body { max-height: 80vh; overflow-y: auto; padding-right: 15px; }
+        .close-btn { color: #9aa1ac; font-size: 28px; font-weight: 700; cursor: pointer; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-group { margin: 10px 0; }
+        .form-group label { display: block; font-weight: 700; margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; font-size: 1rem; border-radius: 8px; border: 1px solid #d1d5db; }
+        .help-list { padding-left: 18px; }
+        .help-list li { margin: 8px 0; }
+        .philosophy-block { background: #fafcff; border-left: 3px solid var(--accent); padding: 1px 16px 5px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+        .phalashruti-block { background: var(--success-bg); border-left: 3px solid #235b24; padding: 12px 16px; margin: 16px 0; border-radius: 0 8px 8px 0; text-align: center;}
+        .print-only { display: none; }
+        #word-tooltip { position: fixed; display: none; background-color: rgba(20, 20, 30, 0.85); backdrop-filter: blur(2px); color: #fff; padding: 5px 10px; border-radius: 6px; font-size: 0.9em; pointer-events: none; z-index: 2000; transition: opacity 0.2s; max-width: 200px; text-align: center;}
+        .word { cursor: help; border-bottom: 1px dotted rgba(0, 0, 0, 0.3); }
+        @media print {
+            body { padding: 8mm; background: #fff; }
+            .container { box-shadow: none; margin: 0; max-width: 100%; border-radius: 0; padding: 0; }
+            .no-print { display: none !important; }
+            .print-only { display: block; position: fixed; bottom: 6mm; width: 100%; text-align: center; font-size: 10pt; color: #666; left: 0; }
+            .prayer-item { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-container">
+        <div class="header no-print">
+            <div class="brand">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l2.39 4.84L20 8l-4 3.9L17 18l-5-2.6L7 18l1-6.1L4 8l5.61-1.16L12 2z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#2f60ff"/><stop offset="1" stop-color="#00bcd4"/></linearGradient></defs></svg>
+                <h1 id="page-title">సర్వత్ర పూజ విధానం<span class="transliteration-title">Sarvatra Pūjā Vidhānaṁ</span></h1>
+            </div>
+            <div class="controls">
+                <div class="lang-toggle">
+                    <button id="btn-te" onclick="switchLanguage('te')" class="active">తెలుగు</button>
+                    <button id="btn-hi" onclick="switchLanguage('hi')">हिंदी</button>
+                </div>
+                <div class="meaning-toggle">
+                    <span class="muted">Meanings</span>
+                    <label class="switch">
+                        <input id="meaningsSwitch" type="checkbox" onchange="toggleMeanings()" />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button class="control-btn" onclick="openHelpModal()">ℹ️ Help</button>
+                <button class="control-btn" onclick="openSettingsModal()">⚙️ Settings</button>
+                <button class="control-btn" onclick="window.print()">🖨️ Print</button>
+            </div>
+        </div>
+
+        <div id="te" class="prayer-content active"></div>
+        <div id="hi" class="prayer-content"></div>
+    </div>
+
+    <div id="print-footer" class="print-only">Astro Gaami • www.astrogaami.com</div>
+    <div id="word-tooltip"></div> <!-- Tooltip element -->
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+        <div class="modal-content" style="max-width: 820px;">
+            <div class="modal-header">
+                <h2 id="helpTitle">The Soul of This Prayer — Why We Pray This Way</h2>
+                <span class="close-btn" onclick="closeHelpModal()">×</span>
+            </div>
+            <div class="modal-body">
+
+                <!-- ═══════════════════════════════════════════
+                     OPENING — THE UNIVERSAL SITUATION
+                ═══════════════════════════════════════════ -->
+                <div class="philosophy-block" style="border-left-color: #b8860b; background: #fffdf5;">
+                    <h4 style="color: #7a5800;">You Did Not Come Here Empty-Handed</h4>
+                    <p>Every soul arrives into this life carrying invisible luggage — the accumulated weight of choices made across many lifetimes: relationships formed and broken, debts created and forgotten, blessings given and withheld. The Sanskrit word for this luggage is <i>karma</i> — not punishment, not fate, but simply <em>unfinished business of the soul</em>.</p>
+                    <p style="margin-top: 10px;">This prayer is not a ritual you perform to impress the divine. It is a conversation — honest, courageous, and intimate — between you and the source from which you came. It is designed to do something very specific: <strong>not to void your karma, but to reduce its quantum.</strong> To compress what might take many lifetimes of suffering into a single moment of grace. To ask for a faster, wiser path through the maze.</p>
+                </div>
+
+                <!-- ═══════════════════════════════════════════
+                     THE ARCHITECTURE — TWO HALVES
+                ═══════════════════════════════════════════ -->
+                <h3 style="margin-top: 28px; color: var(--brand-2);">The Architecture: A Prayer in Two Movements</h3>
+                <p>This prayer has a deliberate, beautiful inner structure. It is not a random collection of mantras. It moves in two distinct movements — like an inhale and an exhale, like the universe expanding and contracting.</p>
+
+                <!-- FIRST HALF -->
+                <div class="philosophy-block" style="border-left-color: var(--brand); background: #f5f8ff;">
+                    <h4 style="color: var(--brand-2);">⬆ The First Movement — Ascending to the Source</h4>
+                    <p>The first half of this prayer is <em>complete in itself</em>. Even if you stop here, something profound has happened. This movement follows a precise sacred architecture — beginning at the undivided summit and moving downward into the layers of existence.</p>
+
+                    <p style="margin-top: 12px;">It opens with <strong>Śiva and Śakti as one</strong> — the undivided, nameless, formless source before all distinction. In the Vāgarthāviva verse, Pārvatī and Parameśvara are invoked not as two beings, but as inseparable as a word and its meaning — one cannot exist without the other. This is Śiva-Śakti in perfect union: pure consciousness (Śiva) and pure energy (Śakti), the original non-dual reality from which all creation unfolds.</p>
+
+                    <p style="margin-top: 10px;">From that summit, the prayer descends through the <strong>pyramid of manifestation</strong>:</p>
+                    <ul class="help-list" style="margin-top: 8px;">
+                        <li><strong>Mahāmṛtyuñjaya</strong> — Śiva as the conqueror of death, the lord of the three realms</li>
+                        <li><strong>Sarvamaṅgala / Nārāyaṇī</strong> — the Divine Mother (Durgā-Śakti) as the protector of all life</li>
+                        <li><strong>Gaṇeśa</strong> — the first-born of that divine union, remover of obstacles in the manifest world</li>
+                        <li><strong>Subrahmanya</strong> — the commander of divine forces, lord of purposeful action</li>
+                        <li><strong>The Guru</strong> — the living channel of that wisdom, here and now in your world</li>
+                        <li><strong>The Nine Planets</strong> — the cosmic forces that shape the circumstances of your incarnation</li>
+                    </ul>
+                    <p style="margin-top: 10px;">This is a <em>descent through the layers of reality</em> — from the formless absolute down through cosmic forces, divine personalities, and finally to the forces that govern your specific life. You are not praying up to a distant God. You are tracing the architecture of your own existence back to its root.</p>
+                </div>
+
+                <!-- SECOND HALF -->
+                <div class="philosophy-block" style="border-left-color: #235b24; background: #f3fbf4;">
+                    <h4 style="color: #174f17;">⬇ The Second Movement — Manoeuvring the Karma</h4>
+                    <p>Having touched the source and honoured the full hierarchy of existence, the prayer now turns to face the specific weight you are carrying. This is where it becomes intensely personal — and intensely practical.</p>
+
+                    <p style="margin-top: 10px;"><strong>This is not begging. This is negotiation.</strong> It is the wisdom of a soul that understands how karma works — and asks intelligently.</p>
+
+                    <p style="margin-top: 10px;">The <strong>Arghya offerings</strong> are a structured acknowledgement of every dimension of your life: the cosmic forces (zodiac), the space you inhabit (Vāstu), the body you wear, the soul within it, the ancestors behind you. You are not asking for mercy from ignorance. You are standing before the full complexity of your existence and offering it all back — consciously.</p>
+
+                    <p style="margin-top: 10px;">Then come the three karmic healing prayers — the most courageous words in the entire text:</p>
+                    <ul class="help-list" style="margin-top: 8px;">
+                        <li><em>"However many ancestors are suffering — may they be liberated."</em> — You take responsibility not just for yourself but for the entire lineage.</li>
+                        <li><em>"This soul has made mistakes across many lives — forgive them, and let those affected be freed."</em> — You acknowledge the past without drowning in it.</li>
+                        <li><em>"If forgiveness is possible, grant it. If not — show me the path out."</em> — You do not demand. You do not collapse. You ask for the most efficient route through.</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>This third prayer is the heart of the entire practice.</strong> It is not the prayer of someone who believes karma can be wished away. It is the prayer of someone who knows it cannot — but who trusts that the same intelligence that wrote the karma can also show the fastest, most graceful path through it. You are asking to reduce the quantum, not void the debt.</p>
+                </div>
+
+                <!-- ═══════════════════════════════════════════
+                     THE MYTHOLOGICAL WISDOM
+                ═══════════════════════════════════════════ -->
+                <h3 style="margin-top: 28px; color: var(--brand-2);">Why This Works — The Mythological Intelligence</h3>
+                <p>Our ancestors were not naive. They understood karma as a living, intelligent system — not a punishment machine but a <em>learning architecture</em>. Every major mythological story contains the same insight: grace does not override karma, it navigates it.</p>
+
+                <div class="philosophy-block">
+                    <h4>The Story of Ajāmila — The Name as a Key</h4>
+                    <p>Ajāmila was a man who had committed every sin imaginable. At the moment of death, in terror, he called out the name of his son — "Nārāyaṇa!" — which happened also to be a name of the divine. The messengers of death were turned back. Not because his sins were erased, but because that sincere, spontaneous call to the divine created a moment of genuine contact — and <em>genuine contact changes the trajectory</em>. The Bhāgavata Purāṇa uses this story to teach exactly what this prayer embodies: it is the quality of the turning, not the size of the sin, that matters.</p>
+                </div>
+
+                <div class="philosophy-block">
+                    <h4>The Story of Draupadī — The Cry That Reached</h4>
+                    <p>When Draupadī was being humiliated in the Kaurava court, she initially tried to hold her own sari with both hands. Only when she released all self-effort and cried out with complete surrender — <i>"Hē Govinda! Hē Dwārakānātha!"</i> — did the divine respond with infinite cloth. The Mahābhārata encodes something precise: the divine does not intervene in proportion to the size of your problem. It responds to the <em>completeness of your turning</em>. This prayer teaches you to turn completely — not in despair, but with full awareness.</p>
+                </div>
+
+                <div class="philosophy-block">
+                    <h4>The Story of Markaṇḍeya — Choosing the Shortcut</h4>
+                    <p>Markaṇḍeya was destined to die at sixteen. His father, Mṛkaṇḍu, had prayed for a son and been given a choice: a brilliant son who would live only sixteen years, or a dull son who would live to a hundred. He chose brilliance. Markaṇḍeya, aware of his fate, did not accept it passively. He held the Śiva-liṅga when Yama's messengers came, and Śiva himself emerged and drove them back. The Mahāmṛtyuñjaya mantra in this prayer carries exactly that energy: <em>the refusal to accept the karmic sentence as the final word, combined with total surrender to the highest source.</em> Not defiance. Devotion as a more powerful force than fate.</p>
+                </div>
+
+                <div class="philosophy-block">
+                    <h4>The Crocodile and Gajendra — The Moment of Complete Release</h4>
+                    <p>Gajendra, the king of elephants, was held by a crocodile for a thousand years. He fought with his own strength for a thousand years and was losing. Only when he exhausted all self-effort and raised his lotus in total surrender — <i>"Ādi-mūlam namāmi"</i> — did Viṣṇu arrive in an instant. The Bhāgavata Purāṇa is clear: the divine comes not when you are strong enough, but when you are <em>honest enough</em>. This prayer's second movement, especially the karmic healing prayers, is the lotus raised — not in weakness, but in the deepest form of courage: complete honesty before the source.</p>
+                </div>
+
+                <!-- ═══════════════════════════════════════════
+                     THE QUANTUM OF KARMA
+                ═══════════════════════════════════════════ -->
+                <h3 style="margin-top: 28px; color: var(--brand-2);">What "Reducing the Quantum" Means</h3>
+                <div class="philosophy-block" style="border-left-color: #00bcd4; background: #f0fbfc;">
+                    <p>The Vedic understanding of karma is not linear — it is quantum. The same karmic account can be settled in many ways: through suffering spread over many lifetimes, through intense experience compressed into a shorter period, through sincere acknowledgement that triggers grace, or through dedicated service and spiritual practice.</p>
+                    <p style="margin-top: 10px;">Think of it like a loan. You can repay it in small installments over thirty years — or you can refinance it intelligently and clear it in five. The principal does not disappear. The interest and the timeline do. <em>This prayer is the refinancing instrument.</em></p>
+                    <p style="margin-top: 10px;">When you perform this prayer with genuine understanding — not as a ritual but as a conversation — three things happen simultaneously:</p>
+                    <ul class="help-list" style="margin-top: 8px;">
+                        <li><strong>Acknowledgement</strong> — The mere act of consciously naming what you carry reduces its unconscious power over you. What is seen clearly cannot operate in darkness.</li>
+                        <li><strong>Alignment</strong> — By invoking the full hierarchy from Śiva-Śakti down through the Guru and the Navagraha, you are consciously repositioning yourself within the cosmic order. You are no longer simply being <em>lived by</em> your karma — you are choosing to engage it.</li>
+                        <li><strong>Grace</strong> — The divine, once genuinely contacted, has always had the option to accelerate the journey. Grace is not the absence of karma. It is karma moving at the speed of love rather than the speed of consequence.</li>
+                    </ul>
+                </div>
+
+                <!-- ═══════════════════════════════════════════
+                     FOR EVERYONE, ANYWHERE
+                ═══════════════════════════════════════════ -->
+                <h3 style="margin-top: 28px; color: var(--brand-2);">For Everyone — No Priest, No Temple, No Permission</h3>
+                <div class="philosophy-block" style="border-left-color: #b8860b; background: #fffdf5;">
+                    <p>This is perhaps the most radical thing about this prayer: <strong>it requires nothing except you.</strong> No brahmin. No temple. No auspicious day. No flowers. No fire. No permission from any institution or authority.</p>
+                    <p style="margin-top: 10px;">This is not a modern compromise — it is the most ancient understanding. The Rig Veda's fire altar was eventually internalized by the Upanishads: <i>"The fire is in the heart. The sacrifice is the breath. The priest is awareness itself."</i> Śaṅkarācārya walked every road in India barefoot and taught that liberation requires only three things: a human birth, a burning desire to be free, and a genuine teacher (your own deepest wisdom qualifies).</p>
+                    <p style="margin-top: 10px;">You can perform this prayer:</p>
+                    <ul class="help-list" style="margin-top: 8px;">
+                        <li>In a temple — or at your kitchen table at 6 AM</li>
+                        <li>With a brass lamp and flowers — or with just folded hands and open eyes</li>
+                        <li>Aloud in Sanskrit — or silently in your mother tongue</li>
+                        <li>On a festival day — or on a perfectly ordinary Tuesday when life feels impossible</li>
+                        <li>As a man, a woman, a child, an elder — there is no body this prayer does not belong to</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>The only offering the divine has ever truly required is your attention.</strong> Full, honest, undefended attention.</p>
+                </div>
+
+                <!-- ═══════════════════════════════════════════
+                     HOW TO APPROACH IT
+                ═══════════════════════════════════════════ -->
+                <h3 style="margin-top: 28px; color: var(--brand-2);">How to Approach This Prayer</h3>
+                <ul class="help-list">
+                    <li><strong>Come as you are.</strong> Do not wait until you feel holy, clean, or worthy. The prayer is designed for people in the middle of the mess, not after they have cleaned it up.</li>
+                    <li><strong>First half: expand.</strong> Let the invocations of Śiva-Śakti, the deities, the Guru, and the planets genuinely land. Feel the pyramid of existence around you. You are not small — you are connected to all of it.</li>
+                    <li><strong>Arghya: offer everything.</strong> As you recite each offering, actually mentally release that dimension of your life. Let the zodiac energies go. Let the body go. Let the ancestors go. The offering is real when it is felt.</li>
+                    <li><strong>Second half: be honest.</strong> When you reach the karmic healing prayers, do not recite them as formulas. Name the actual weight you are carrying — even silently, in your own mind. The prayer creates a container; you fill it with what is real.</li>
+                    <li><strong>The final Saṅkalpa:</strong> At the closing, when invited to state your personal prayer — be specific. The divine does not respond to vague wishes. State clearly what you need, why, and that you are willing to meet it halfway.</li>
+                    <li><strong>Consistency over intensity.</strong> One sincere recitation per day over thirty days will do more than one elaborate ceremony. The path is made by walking.</li>
+                </ul>
+
+                <!-- PHALASHRUTI -->
+                <div class="phalashruti-block" style="margin-top: 28px;">
+                    <h4>The Traditional Promise (Phalaśruti)</h4>
+                    <p class="original-lang" style="font-size: 1rem;">यः पठेत् सर्वत्र पूजां, सर्वपापैः प्रमुच्यते ।<br>आयुः पुत्रान् धनं धान्यं, लभते च न संशयः ॥</p>
+                    <p class="transliteration" style="font-size: 0.9em;">Yaḥ paṭhet sarvatra pūjām, sarvapāpaiḥ pramucyate |<br>Āyuḥ putrān dhanaṁ dhānyaṁ, labhate ca na saṁśayaḥ ||</p>
+                    <p style="margin-top: 10px; font-size: 0.88em; color: #174f17;"><b>Telugu:</b> ఈ సర్వత్ర పూజను పఠించే వారు సకల పాపాల నుండి విముక్తులవుతారు. దీర్ఘాయువు, సంతానం, ధనం, ధాన్యం — ఇవన్నీ నిస్సందేహంగా లభిస్తాయి.</p>
+                    <p style="margin-top: 6px; font-size: 0.88em; color: #174f17;"><b>Hindi:</b> जो इस सर्वत्र पूजा का पाठ करता है, वह समस्त पापों से मुक्त होता है। दीर्घायु, सन्तान, धन और धान्य — ये सब निःसन्देह प्राप्त होते हैं।</p>
+                    <p style="margin-top: 8px; font-size: 0.88em;"><b>Meaning:</b> Whoever recites this Sarvatra Pūjā is freed from all accumulated sins. Long life, good progeny, wealth, and abundance shall be theirs — without doubt. This is not a promise of reward for performance. It is the natural consequence of genuine contact with the source of all things.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="settingsTitle">Settings</h2>
+                <span class="close-btn" onclick="closeSettingsModal()">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="titleInput">Page title</label>
+                        <input id="titleInput" type="text" value="సర్వత్ర పూజ విధానం" />
+                    </div>
+                    <div class="form-group">
+                        <label for="defaultLang">Default language</label>
+                        <select id="defaultLang">
+                            <option value="te">తెలుగు</option>
+                            <option value="hi">हिंदी</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <button class="control-btn" onclick="applySettings()">Apply</button>
+                    <button class="control-btn" onclick="saveAsFile()">💾 Save as file</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // -------- Word Meaning Dictionary --------
+        const wordMeanings = {
+            'ఓం': 'The primordial sound of the universe', 'ॐ': 'The primordial sound of the universe',
+            'స్వాహా': 'An offering, hail!',
+            'నమః': 'Salutations / I bow', 'नमः': 'Salutations / I bow',
+            'శాంతిః': 'Peace', 'शान्तिः': 'Peace',
+            'అస్తు': 'Let it be', 'अस्तु': 'Let it be',
+            'సర్వం': 'All, everything', 'सर्वं': 'All, everything',
+            'జగత్': 'The world, universe', 'जगत्': 'The world, universe',
+            'గురుః': 'The Guru, teacher', 'गुरुः': 'The Guru, teacher',
+            'దేవ': 'God, divine being', 'देव': 'God, divine being',
+            'దేవో': 'The God', 'देवो': 'The God',
+            'నమోస్తుతే': 'Salutations to you', 'नमोऽस्तुते': 'Salutations to you',
+            'స్వామినే': 'To the Lord', 'स्वामिने': 'To the Lord',
+            'స్వామి': 'Lord, master', 'स्वामी': 'Lord, master',
+            'జీవుడు': 'The soul, living being', 'जीव': 'The soul, living being',
+            'యుగాలుగా': 'Through the ages', 'युगों': 'Ages',
+            'కుటుంబం': 'Family', 'परिवार': 'Family',
+            'పూజ': 'Worship, ritual', 'पूजा': 'Worship, ritual',
+            'చేస్తున్నాను': 'I am doing',
+            'నీరు': 'Water', 'जल': 'Water',
+            'లింగం': 'Linga, a symbol of Shiva', 'लिंग': 'Linga, a symbol of Shiva',
+            'ఆవాహనం': 'Invocation', 'आवाहन': 'Invocation', 'आवाहनम्': 'Invocation',
+            'అవ్వాలి': 'Should happen', 'हो': 'Let it be',
+            'అర్ఘ్యం': 'Libation, offering of water', 'अर्घ्य': 'Libation, offering of water',
+            'ఇస్తున్నాను': 'I am giving', 'देता': 'Give', 'देता हूँ': 'I am giving',
+            'శరీరాన్ని': 'The body', 'शरीर': 'Body',
+            'నడిపించే': 'That which guides/drives', 'चलाने': 'That which drives',
+            'దేవతలందరికీ': 'To all the gods', 'देवताओं': 'Gods', 'देवताओं को': 'To the Gods',
+            'జీవునికి': 'To the soul', 'जीव को': 'To the soul',
+            'లోకమందరికీ': 'To all the worlds',
+            'పితరులు': 'Ancestors', 'पितृ': 'Ancestors',
+            'ఉత్తమగతులకు': 'To the highest state/liberation',
+            'ప్రార్థిస్తున్నాను': 'I am praying', 'प्रार्थना': 'Prayer',
+            'తప్పులు': 'Mistakes',
+            'పాపాలు': 'Sins', 'पाप': 'Sins',
+            'శాపాలు': 'Curses', 'शाप': 'Curses',
+            'క్షమించి': 'Having forgiven', 'क्षमा': 'Forgiveness',
+            'మార్గం': 'Path, way', 'मार्ग': 'Path, way',
+            'కేశవాయ': 'To Keshava (a name of Vishnu)', 'केशवाय': 'To Keshava (a name of Vishnu)',
+            'నారాయణాయ': 'To Narayana (a name of Vishnu)', 'नारायणाय': 'To Narayana (a name of Vishnu)',
+            'మాధవాయ': 'To Madhava (a name of Vishnu)', 'माधवाय': 'To Madhava (a name of Vishnu)',
+            'వాగర్థావివ': 'Like the word and its meaning',
+            'సంపృక్తౌ': 'Inseparably united',
+            'ప్రతిపత్తయే': 'For right understanding',
+            'జగతః': 'Of the universe',
+            'పితరౌ': 'The (two) parents',
+            'వందే': 'I bow to',
+            'పార్వతీ': 'Parvati', 'पार्वती': 'Parvati',
+            'పరమేశ్వరౌ': 'The Supreme Lord (Shiva)', 'पार्वतीपरमेश्वरौ': 'Parvati and the Supreme Lord (Shiva)',
+            'త్ర్యంబకం': 'The three-eyed one (Shiva)', 'त्र्यम्बकं': 'The three-eyed one (Shiva)',
+            'యజామహే': 'We worship', 'यजामहे': 'We worship',
+            'సుగంధిం': 'The fragrant one', 'सुगन्धिं': 'The fragrant one',
+            'పుష్టివర్ధనం': 'The one who nourishes', 'पुष्टिवर्धनम्': 'The one who nourishes',
+            'ఉర్వారుకమివ': 'Like a cucumber', 'उर्वारुकमिव': 'Like a cucumber',
+            'బంధనాన్': 'From bondage', 'बन्धनान्': 'From bondage',
+            'మృత్యోర్ముక్షీయ': 'May I be liberated from death', 'मृत्योर्मुक्षीय': 'May I be liberated from death',
+            'మామృతాత్': 'Not from immortality', 'मामृतात्': 'Not from immortality',
+            'సర్వమంగళ': 'All auspiciousness', 'सर्वमंगल': 'All auspiciousness',
+            'మాంగల్యే': 'The source of auspiciousness', 'मांगल्ये': 'The source of auspiciousness',
+            'శివే': 'O auspicious one', 'शिवे': 'O auspicious one',
+            'సర్వార్థ': 'All purposes/goals', 'सर्वार्थ': 'All purposes/goals',
+            'సాధికే': 'The accomplisher', 'साधिके': 'The accomplisher',
+            'శరణ్యే': 'The refuge', 'शरण्ये': 'The refuge',
+            'త్ర్యంబకే': 'O three-eyed one', 'त्र्यंबके': 'O three-eyed one',
+            'గౌరీ': 'Gauri (Parvati)', 'गौरी': 'Gauri (Parvati)',
+            'వక్రతుండ': 'O one with the curved trunk', 'वक्रतुण्ड': 'O one with the curved trunk',
+            'మహాకాయ': 'O one with a mighty body', 'महाकाय': 'O one with a mighty body',
+            'సూర్యకోటిసమప్రభ': 'Whose brilliance is equal to a million suns', 'सूर्यकोटि': 'Ten million suns', 'समप्रभ': 'Equal in brilliance',
+            'నిర్విఘ్నం': 'Without obstacles', 'निर्विघ्नं': 'Without obstacles',
+            'కురు': 'Do, make', 'कुरु': 'Do, make',
+            'మే': 'For me', 'मे': 'For me',
+            'సర్వకార్యేషు': 'In all works', 'सर्वकार्येषु': 'In all works',
+            'సర్వదా': 'Always', 'सर्वदा': 'Always',
+            'బ్రహ్మా': 'Brahma (the Creator)', 'ब्रह्मा': 'Brahma (the Creator)',
+            'విష్ణుః': 'Vishnu (the Sustainer)', 'विष्णुः': 'Vishnu (the Sustainer)',
+            'మహేశ్వరః': 'Maheshwara (Shiva, the Transformer)', 'महेश्वरः': 'Maheshwara (Shiva, the Transformer)',
+            'సాక్షాత్పరబ్రహ్మ': 'The direct, visible form of the Absolute Reality', 'साक्षात्परं': 'Directly the supreme', 'ब्रह्म': 'Brahman, the Absolute',
+            'తస్మై': 'To that', 'तस्मै': 'To that',
+            'శ్రీ': 'Auspicious prefix, prosperity', 'श्री': 'Auspicious prefix, prosperity',
+            'గురవే': 'To the Guru', 'गुरवे': 'To the Guru',
+            'భూర్భువఃసువః': 'Earth, Atmosphere, Heavens', 'भूर्भुवःस्वः': 'Earth, Atmosphere, Heavens',
+            'తత్సవితుర్వరేణ్యం': 'That divine creative sun, the adorable', 'तत्सवितुर्वरेण्यम्': 'That divine creative sun, the adorable',
+            'భర్గో': 'Splendor, light', 'भर्गो': 'Splendor, light',
+            'దేవస్య': 'Of the divine', 'देवस्य': 'Of the divine',
+            'ధీమహి': 'We meditate upon', 'धीमहि': 'We meditate upon',
+            'ధియో': 'Intellect, understanding', 'धियो': 'Intellect, understanding',
+            'యో': 'Who', 'यो': 'Who',
+            'నః': 'Our', 'नः': 'Our',
+            'ప్రచోదయాత్': 'May he inspire/stimulate', 'प्रचोदयात्': 'May he inspire/stimulate',
+            'బ్రహ్మార్పణం': 'The offering is Brahman', 'ब्रह्मार्पणं': 'The offering is Brahman',
+            'హవిర్': 'The oblation', 'हविर्': 'The oblation',
+            'బ్రహ్మాగ్నౌ': 'In the fire of Brahman', 'ब्रह्माग्नौ': 'In the fire of Brahman',
+
+            /* ── Extended Telugu vocabulary ── */
+            'అమృతమస్తు': 'May there be immortality (amṛta = deathless nectar)',
+            'విజయోస్తు': 'May there be victory',
+            'శుభమస్తు': 'May there be auspiciousness',
+            'కటాక్ష': 'Gracious glance, benevolent look',
+            'సిద్ధిరస్తు': 'May success / attainment be granted',
+            'శ్రీలక్ష్మీనారాయణ': 'Śrī Lakṣmī and Nārāyaṇa together',
+            'అవసరమైతే': 'If needed / if required',
+            'కోరికను': 'Your wish / desire',
+            'ప్రార్థించండి': 'Please pray / offer your prayer',
+            'సంకల్పం': 'Sacred intention / divine resolve',
+            'ఆచమనం': 'Sipping of water for purification',
+            'ఆవాహనం': 'Invocation / calling the divine into the vessel',
+            'సమాప్తి': 'Completion / conclusion',
+            'నవగ్రహ': 'Nine planets / nine celestial forces',
+            'పూజ ప్రారంభం': 'Commencement of worship',
+            'గంగ': 'River Gaṅgā — most sacred river of India',
+            'యమున': 'River Yamunā — associated with Kṛṣṇa',
+            'కృష్ణ': 'River Kṛṣṇā — major river of Deccan',
+            'గోదావరి': 'River Godāvarī — the Gaṅgā of the South',
+            'వైతరణి': 'River Vaitaraṇī — the mythic river of the afterlife',
+            'కాశి': 'Kāśī (Varanasi) — city of Śiva, supreme mokṣa-kṣetra',
+            'గయ': 'Gayā — sacred site for ancestral liberation rites',
+            'కాంచి': 'Kāñcīpuram — one of the seven mokṣa cities',
+            'కామాక్షి': 'Kāmākṣī — divine mother of Kāñcī, wish-fulfilling goddess',
+            'పితృమోక్షక్షేత్రాలు': 'Sacred sites that grant liberation to ancestors',
+            'వాగర్థావివ': 'Like word and its meaning (Kālidāsa, Raghuvaṃśam 1.1)',
+            'సంపృక్తౌ': 'Inseparably united / perfectly joined',
+            'ప్రతిపత్తయే': 'For the sake of right understanding / realisation',
+            'జగతః': 'Of the entire world / universe',
+            'పితరౌ': 'The two parents (divine father and mother)',
+            'వందే': 'I bow / I salute with reverence',
+            'పరమేశ్వరౌ': 'Pārvatī and Parameśvara — the supreme lord and his consort',
+            'బంధనాన్': 'From bondage / from the fetters',
+            'మృత్యోర్ముక్షీయ': 'May I be liberated from death',
+            'మామృతాత్': 'Not from immortality / toward immortality',
+            'ఉర్వారుకమివ': 'Just like a ripe cucumber (separating from its vine)',
+            'నారాయణి': 'Nārāyaṇī — name of Durgā in Devī Māhātmyam',
+            'నమోస్తుతే': 'Salutations to you / I bow to you',
+            'కురుమే': 'Please do for me',
+            'సుబ్రహ్మణ్య': 'Subrahmanya (Murugan) — son of Śiva',
+            'స్వామినే': 'To the Lord / master',
+            'గురుర్బ్రహ్మా': 'Guru is Brahmā the creator',
+            'గురుర్విష్ణుః': 'Guru is Viṣṇu the sustainer',
+            'గురుర్దేవో': 'Guru is the divine (Maheśvara)',
+            'సాక్షాత్పరబ్రహ్మ': 'Direct visible form of the Absolute (Parabrahma)',
+            'సాక్షాత్పరాశక్తిః': 'Direct visible form of the Supreme Energy',
+            'ఆదిత్యాయ': 'To Āditya (the Sun — 12 forms of radiance)',
+            'సోమాయ': 'To Soma (the Moon — nectar, mind)',
+            'భౌమాయ': 'To Bhauma (Mars — earth-born, courage)',
+            'బుధాయ': 'To Budha (Mercury — intelligence, communication)',
+            'బృహస్పతయే': 'To Bṛhaspati (Jupiter — teacher of the gods)',
+            'శుక్రాయ': 'To Śukra (Venus — beauty, love, life-force)',
+            'శనైశ్చరాయ': 'To Śanaiścara (Saturn — slow-mover, karma)',
+            'రాహవే': 'To Rāhu (ascending lunar node — worldly desire)',
+            'కేతవే': 'To Ketu (descending node — liberation, spirituality)',
+            'శక్తి': 'Divine energy / power',
+            'స్వరూపాలకు': 'To the forms / manifestations',
+            'రాశులకు': 'To the zodiac signs',
+            'గృహవాస్తు': 'House-Vāstu — the sacred geometry of the dwelling',
+            'దేవతలకు': 'To the deities',
+            'పురుషునికి': 'To the Puruṣa (the conscious being)',
+            'గృహానికీ': 'To the dwelling / home itself',
+            'శరీరాన్ని': 'The body (physical vessel)',
+            'నడిపించే': 'That which guides, governs, animates',
+            'శరీరంలోని': 'Within the body',
+            'శరీరానికీ': 'To the body itself',
+            'సకల': 'All / every / entire',
+            'ఋషి': 'Sage who cognised Vedic mantras',
+            'ప్రజాపతులందరికీ': 'To all the Prajāpatis (progenitors of creation)',
+            'పితృ': 'Ancestors / deceased forebears',
+            'లోకమందరికీ': 'To all in that realm',
+            'విశ్వము': 'The entire cosmos',
+            'లోకాస్సమస్తాః': 'All the worlds together',
+            'సుఖినో': 'May they be happy',
+            'భవంతు': 'May they become / let them be',
+            'ఎంతమంది': 'However many',
+            'నరకాలలో': 'In hells / difficult planes of existence',
+            'ఉత్తమగతులకు': 'To the highest state / liberation / good after-life',
+            'చేరాలని': 'Should reach / may they attain',
+            'ఎన్నో': 'Many / so many',
+            'చేసాడో': 'Has done / has committed',
+            'తప్పులను': 'The mistakes',
+            'బయలుదేరమని': 'May they proceed / set out toward',
+            'ప్రార్ధిస్తున్నాను': 'I am humbly praying',
+            'కుదిరితే': 'If possible / if it can be done',
+            'విముక్తుడయ్యే': 'One who becomes free / liberated',
+            'మార్గాన్ని': 'The path / the way',
+            'ప్రసాదించమని': 'Requesting to bestow / kindly grant',
+            'భూర్భువఃసువః': 'Bhūḥ (earth) + Bhuvaḥ (mid-plane) + Svaḥ (heaven)',
+            'తత్సవితుర్వరేణ్యం': 'That adorable light of the divine Creator (Savitṛ)',
+            'భర్గో': 'Divine radiance / splendour that destroys ignorance',
+            'దేవస్య': 'Of the divine being',
+            'ధీమహి': 'We meditate / we contemplate',
+            'ధియో': 'Our intellects / inner understanding',
+            'నః': 'Our',
+            'సరస్వతి': 'Goddess of wisdom, speech, arts and learning',
+            'నమస్తుభ్యం': 'Salutations to you',
+            'వరదే': 'O giver of boons',
+            'కామరూపిణి': 'One who takes any desired form / wish-fulfiller',
+            'విద్యారంభం': 'The beginning of learning / of this endeavor',
+            'కరిష్యామి': 'I will undertake / I will do',
+            'సిద్ధిః': 'Success / attainment / perfection',
+            'భవతు': 'May it be / let it become',
+            'సదా': 'Always / ever',
+            'బ్రహ్మార్పణం': 'The offering itself is Brahman (from Bhagavad Gītā 4.24)',
+            'బ్రహ్మ': 'Brahman — the Absolute, ultimate reality',
+            'హవిర్బ్రహ్మాగ్నౌ': 'The oblation offered into the fire of Brahman',
+            'బ్రహ్మణా': 'By Brahman / through Brahman',
+            'హుతమ్': 'Offered / poured as oblation',
+            'బ్రహ్మైవ': 'Brahman alone / only Brahman',
+            'తేన': 'By that person / through that',
+            'గంతవ్యం': 'To be reached / the destination',
+            'బ్రహ్మకర్మసమాధినా': 'By one absorbed in Brahman through every action',
+
+            /* ── Extended Hindi / Sanskrit (Devanagari) vocabulary ── */
+            'अमृतमस्तु': 'May there be immortality (amṛta = deathless nectar)',
+            'विजयोस्तु': 'May there be victory',
+            'शुभमस्तु': 'May there be auspiciousness and goodness',
+            'कटाक्ष': 'Gracious sidelong glance — benevolent grace',
+            'सिद्धिरस्तु': 'May all attainment / success be granted',
+            'संकल्पम्': 'Sacred resolve / formal declaration of intent',
+            'आचमनम्': 'Ritual sipping of water for purification',
+            'आवाहनम्': 'Invocation — calling the divine into the sacred element',
+            'वागर्थाविव': 'Like word and meaning (Kālidāsa, Raghuvaṃśam 1.1)',
+            'सम्पृक्तौ': 'Inseparably united / perfectly joined',
+            'वागर्थप्रतिपत्तये': 'For correct understanding of word and meaning',
+            'जगतः': 'Of the entire world / universe',
+            'पितरौ': 'The two divine parents',
+            'वन्दे': 'I bow / I honour with reverence',
+            'पार्वतीपरमेश्वरौ': 'Pārvatī and Parameśvara — the divine couple',
+            'त्र्यम्बकं': 'The three-eyed one — Śiva (Rig Veda 7.59.12)',
+            'सुगन्धिं': 'The fragrant one — Śiva who is pleasing like incense',
+            'पुष्टिवर्धनम्': 'The nourisher and enhancer of all life',
+            'उर्वारुकमिव': 'Like a ripe cucumber (separating from its vine)',
+            'बन्धनान्': 'From bondage / the fetters of existence',
+            'मृत्योर्मुक्षीय': 'May I be freed from death',
+            'मामृतात्': 'Not from immortality / toward the deathless state',
+            'सर्वमंगल': 'Source of all auspiciousness',
+            'मांगल्ये': 'O auspicious one / embodiment of all good',
+            'शिवे': 'O gracious, benevolent one (Pārvatī/Durgā)',
+            'सर्वार्थ': 'All purposes and goals of human life',
+            'साधिके': 'O accomplisher of all goals',
+            'शरण्ये': 'O supreme refuge / shelter of all',
+            'त्र्यंबके': 'O three-eyed one',
+            'गौरी': 'Gaurī — the golden, radiant one (Pārvatī)',
+            'नारायणी': 'Nārāyaṇī — name of Durgā in Devī Māhātmyam',
+            'नमोऽस्तुते': 'Salutations to you',
+            'वक्रतुण्ड': 'O curved-trunk one (Gaṇeśa) — vakra = bent, tuṇḍa = trunk',
+            'महाकाय': 'O mighty-bodied one — vast form holding the cosmos',
+            'सूर्यकोटि': 'Ten million suns',
+            'समप्रभ': 'Equal in brilliance / matching that radiance',
+            'निर्विघ्नं': 'Obstacle-free / without impediments',
+            'सर्वकार्येषु': 'In all works and endeavours',
+            'सर्वदा': 'Always / at all times',
+            'गुरुर्ब्रह्मा': 'Guru is Brahmā the creator of understanding',
+            'गुरुर्विष्णुः': 'Guru is Viṣṇu the sustainer on the path',
+            'गुरुर्देवो': 'Guru is the transforming Maheśvara',
+            'महेश्वरः': 'Maheśvara — the Great Lord, Śiva as transformer',
+            'साक्षात्परं': 'Direct / visible / in person',
+            'ब्रह्म': 'Brahman — the ultimate Absolute reality',
+            'तस्मै': 'To that (illustrious one)',
+            'गुरवे': 'To the Guru — the illumined teacher',
+            'साक्षात्पराशक्तिः': 'Direct form of the Supreme Primordial Energy',
+            'गुरुर्लक्ष्मीति': 'Guru is (like) Lakṣmī',
+            'गुरुर्देवो पार्वतीति': 'Guru is (like) the goddess Pārvatī',
+            'आदित्याय': 'To Āditya — the Sun, sovereign of the cosmos',
+            'सोमाय': 'To Soma — the Moon, ruler of mind and nectar',
+            'भौमाय': 'To Bhauma — Mars, earth-born, ruler of energy and courage',
+            'बुधाय': 'To Budha — Mercury, lord of intelligence and speech',
+            'बृहस्पतये': 'To Bṛhaspati — Jupiter, teacher of the gods, lord of dharma',
+            'शुक्राय': 'To Śukra — Venus, lord of love, beauty and life-force',
+            'शनैश्चराय': 'To Śanaiścara — Saturn, the slow-mover, lord of karma',
+            'राहवे': 'To Rāhu — the ascending lunar node, lord of worldly desire',
+            'केतवे': 'To Ketu — the descending node, lord of liberation',
+            'अर्घ्य': 'Arghya — sacred water offering, formal libation of respect',
+            'देता हूँ': 'I am offering / I am giving',
+            'गृहवास्तु': 'Griha-Vāstu — sacred geometric energy of the home',
+            'पुरुष': 'Puruṣa — the conscious being / primordial person',
+            'जल': 'Sacred water / the life-giving element',
+            'लिंग': 'Śiva-liṅga — symbol of formless consciousness',
+            'सकल': 'All / every / entire',
+            'ऋषि': 'Ṛṣi — seer who cognised the Vedas',
+            'प्रजापतियों': 'Prajāpatis — progenitors and sustainers of creation',
+            'पितृलोक': 'The ancestral realm where forebears dwell',
+            'विश्वं': 'The entire cosmos',
+            'लोकाः': 'The worlds / realms of existence',
+            'समस्ताः': 'All together / the entirety',
+            'सुखिनो': 'May they be happy / contented',
+            'भवन्तु': 'May they become / let them be',
+            'उत्तम': 'Highest / most excellent',
+            'गति': 'State of being / destination after death',
+            'पाप': 'Sin / harmful action / karmic debt',
+            'अपराध': 'Transgression / offence / wrongdoing',
+            'दोष': 'Fault / defect / karmic blemish',
+            'क्षमा': 'Forgiveness / pardon',
+            'शाप': 'Curse / binding negative energy',
+            'मुक्ति': 'Liberation / freedom from the cycle',
+            'मार्ग': 'Path / way / route',
+            'भूर्भुवःस्वः': 'Three realms: earth, atmosphere, and heaven',
+            'तत्सवितुर्वरेण्यम्': 'That adorable radiance of the divine Creator',
+            'भर्गो': 'The splendour that destroys ignorance and darkness',
+            'देवस्य': 'Of the divine / belonging to the deity',
+            'धीमहि': 'We contemplate / we meditate upon',
+            'धियो': 'Our intellects / powers of understanding',
+            'यो': 'Who / that which',
+            'नः': 'Our (plural first person)',
+            'प्रचोदयात्': 'May he inspire, guide, and awaken',
+            'सरस्वति': 'Sarasvatī — goddess of speech, wisdom and learning',
+            'नमस्तुभ्यं': 'Salutations to you (reverential bow)',
+            'वरदे': 'O giver of boons and blessings',
+            'कामरूपिणि': 'One who takes any desired form / wish-fulfiller',
+            'विद्यारम्भं': 'The auspicious commencement of learning',
+            'करिष्यामि': 'I will undertake / I will do',
+            'सिद्धिर्भवतु': 'May success / attainment be granted',
+            'मे': 'For me / to me',
+            'सदा': 'Always / perpetually',
+            'ब्रह्मार्पणं': 'The act of offering is itself Brahman (Gītā 4.24)',
+            'हविर्': 'The oblation / sacrificial offering',
+            'ब्रह्माग्नौ': 'Into the sacred fire that is Brahman',
+            'ब्रह्मणा': 'By Brahman / through the divine itself',
+            'हुतम्': 'Offered / poured as sacred oblation',
+            'ब्रह्मैव': 'Brahman alone / only Brahman',
+            'तेन': 'By that / through that realisation',
+            'गन्तव्यं': 'To be attained / the ultimate destination',
+            'ब्रह्मकर्मसमाधिना': 'By one absorbed in Brahman through every action',
+            'अमृत': 'Immortal nectar / the deathless essence',
+            'विजय': 'Victory / triumph',
+            'शुभ': 'Auspicious / good / beneficial',
+            'यदि': 'If / in case',
+            'कोई': 'Any / some / anyone',
+            'विशेष': 'Special / particular',
+            'इच्छा': 'Wish / desire / aspiration',
+            'तो': 'Then',
+            'यहाँ': 'Here / at this place',
+            'प्रार्थना': 'Prayer / supplication to the divine',
+            'करें': 'Please do / may you do'
+        };
+
+        // -------- Prayer Content with word spans --------
+        const prayers = {
+            te: `
+                <h3>సంకల్పం <span class="transliteration-header">(Saṅkalpam)</span></h3>
+                <p class="section-intro">Setting the sacred intention for the prayer.</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">స్వామి</span> <span class="word">ఈ</span> <span class="word">జీవుడు</span> <span class="word">ఎన్ని</span> <span class="word">యుగాలుగా</span> <span class="word">భ్రమించాడో,</span> <span class="word">వాళ్లందరి</span> <span class="word">తరఫున,</span> <span class="word">వాళ్లందరి</span> <span class="word">సహ</span> <span class="word">కుటుంబం</span> <span class="word">తరఫున</span> <span class="word">ఈ</span> <span class="word">పూజ</span> <span class="word">చేస్తున్నాను.</span></p>
+                    <p class="transliteration">Svāmi ī jīvuḍu enni yugālugā bhramin̄cāḍō, vāḷlandari tarafuna, vāḷlandari saha kuṭumbaṁ tarafuna ī pūjā cēstunnānu.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> I perform this sacred rite on behalf of this soul and all its associated family lines, across all its journeys through the ages.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ ఆత్మ ఎన్ని జన్మలలో, ఎంతమంది తల్లిదండ్రుల ద్వారా, ఏ ఏ కుటుంబాలలో సంచరించిందో — వారందరి తరఫున, వారందరి సహ కుటుంబాల తరఫున — నేను ఈ పూజను సమర్పిస్తున్నాను. ఇది వ్యక్తిగత పూజ కాదు; ఇది యుగాల నుండి అనుసంధానమైన సమస్త ఆత్మల పూజ.</p></div>
+                </div>
+
+                <h3>ఆచమనం <span class="transliteration-header">(Ācamanam)</span></h3>
+                <p class="section-intro">A rite of purification before beginning the main pūjā.</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఓం</span> <span class="word">కేశవాయ</span> <span class="word">స్వాహా</span><br><span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span><br><span class="word">ఓం</span> <span class="word">మాధవాయ</span> <span class="word">స్వాహా</span></p>
+                    <p class="transliteration">Ōṁ Kēśavāya svāhā · Ōṁ Nārāyaṇāya svāhā · Ōṁ Mādhavāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> With these three sacred names of Lord Vishnu — Keśava (destroyer of the demon Keśī), Nārāyaṇa (refuge of all souls), and Mādhava (lord of Lakṣmī and honey of knowledge) — I sip this water three times and purify body, speech, and mind for this pūjā.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> కేశవ (కేశి అనే రాక్షసుని సంహరించినవాడు), నారాయణ (సమస్త జీవుల ఆశ్రయం), మాధవ (లక్ష్మీ పతి, జ్ఞాన మాధుర్యం గలవాడు) — ఈ మూడు పవిత్ర నామాలతో మూడుసార్లు ఆచమనం చేసి, శరీరమూ-వాక్కూ-మనసూ శుద్ధి చేసుకొని పూజ ప్రారంభిస్తున్నాను.</p></div>
+                </div>
+
+                <h3>ఆవాహనం <span class="transliteration-header">(Āvāhanam)</span></h3>
+                <p class="section-intro">Invoking the divine presence into the sacred elements of the pūjā.</p>
+                <div class="prayer-item">
+                    <p class="original-lang">[<span class="word">నీరు</span>] <span class="word">గంగ,</span> <span class="word">యమున,</span> <span class="word">కృష్ణ,</span> <span class="word">గోదావరి,</span> <span class="word">వైతరణి</span> <span class="word">వంటి</span> <span class="word">పుణ్య</span> <span class="word">నదులు</span> <span class="word">ఇందులో</span> <span class="word">ఆవాహనం</span> <span class="word">అవ్వాలి.</span><br>[<span class="word">లింగం</span>] <span class="word">కాశి,</span> <span class="word">గయ,</span> <span class="word">కాంచి,</span> <span class="word">కామాక్షి</span> <span class="word">వంటి</span> <span class="word">పితృమోక్షక్షేత్రాలు</span> <span class="word">ఇందులో</span> <span class="word">ఆవాహనం</span> <span class="word">అవ్వాలి.</span></p>
+                    <p class="transliteration">[Nīru] Gaṅga, Yamunā, Kṛṣṇa, Gōdāvarī, Vaitaraṇi … āvāhanaṁ avvāli.<br>[Liṅgaṁ] Kāśi, Gayā, Kāñci, Kāmākṣi … āvāhanaṁ avvāli.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To sanctify these ritual elements, I invoke the essence of all sacred rivers — Gaṅgā, Yamunā, Kṛṣṇā, Godāvarī, Vaitaraṇī, Sarasvatī, Narmadā, Kāverī — into this water, and the liberation-granting energy of the great mokṣa-kṣētras — Kāśī, Gayā, Kāñcī, Kāmākṣī, Rāmeśvaram, Śrī Śailam — into this liṅga.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ నీటిలో గంగ, యమున, కృష్ణ, గోదావరి, వైతరణి, సరస్వతి, నర్మద, కావేరి వంటి సకల పుణ్యనదుల సారాన్ని ఆవాహనం చేస్తున్నాను. ఈ లింగంలో కాశి, గయ, కాంచి, కామాక్షి, రామేశ్వరం, శ్రీశైలం వంటి పితృమోక్ష క్షేత్రాల శక్తిని ఆవాహనం చేస్తున్నాను — ఈ రెండూ దివ్య తీర్థాలుగా పరిణమించుగాక.</p></div>
+                </div>
+
+                <h3>పూజ ప్రారంభం <span class="transliteration-header">(Pūjā Prārambhaṁ)</span></h3>
+                <p class="section-intro">Beginning the main worship with prayers to the primary deities.</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">వాగర్థావివ</span> <span class="word">సంపృక్తౌ</span> <span class="word">వాగర్థ</span> <span class="word">ప్రతిపత్తయే।</span><br><span class="word">జగతః</span> <span class="word">పితరౌ</span> <span class="word">వందే</span> <span class="word">పార్వతీ</span> <span class="word">పరమేశ్వరౌ॥</span></p>
+                    <p class="transliteration">Vāgarthāviva sampṛktau vāgartha pratipattayē · Jagataḥ pitarau vandē Pārvatī Parameśvarau.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> For true understanding of both word and meaning, I bow to Pārvatī and Parameśvara — the divine parents of all creation — who are as inseparably united as speech and its significance. (Opening verse of Kālidāsa's Raghuvaṃśam)</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> వాక్కు (శబ్దం) మరియు దాని అర్థం ఎలా అవినాభావంగా ఉంటాయో, అలాగే పార్వతీ పరమేశ్వరులు జగత్తుకు తల్లిదండ్రులుగా అభేద్యంగా ఉన్నారు. సరైన జ్ఞానం కలగాలని, వారిద్దరికీ నమస్కరిస్తున్నాను. (కాళిదాసు రఘువంశ మొదటి శ్లోకం)</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఓం</span> <span class="word">త్ర్యంబకం</span> <span class="word">యజామహే</span> <span class="word">సుగంధిం</span> <span class="word">పుష్టివర్ధనం।</span><br><span class="word">ఉర్వారుకమివ</span> <span class="word">బంధనాన్</span> <span class="word">మృత్యోర్ముక్షీయ</span> <span class="word">మామృతాత్॥</span></p>
+                    <p class="transliteration">Ōṁ tryambakaṁ yajāmahē sugandhiṁ puṣṭivardhanam · urvārukamiva bandhanān mṛtyōrmukṣīya māmr̥tāt.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> (Mahāmṛtyuñjaya Mantra — Rig Veda 7.59.12) We worship Śiva, the Three-Eyed one, the fragrant nourisher of all life. May He sever us from the binding grip of death — not from immortality — just as a ripe cucumber separates effortlessly from its vine. The prayer is not to escape death once, but to attain the deathless state, amṛtam.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> (మహామృత్యుంజయ మంత్రం — ఋగ్వేద 7.59.12) మూడు కళ్ళు గలవాడు, సర్వప్రాణులను పోషించే సుగంధమూర్తి అయిన శివుని మనం ఆరాధిస్తున్నాము. పక్వమైన దోసకాయ తన తీగ నుండి సహజంగా వేరుపడినట్లు, మృత్యుపాశం నుండి మనలను విడిపించి, అమృతత్వం వైపు నడిపించమని ప్రార్థిస్తున్నాము. ఇది ఒక్కసారి మరణాన్ని తప్పించమని కాదు — నిత్యమైన అమర స్వభావాన్ని పొందాలని ప్రార్థన.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఓం</span> <span class="word">సర్వమంగళ</span> <span class="word">మాంగల్యే</span> <span class="word">శివే</span> <span class="word">సర్వార్థ</span> <span class="word">సాధికే।</span><br><span class="word">శరణ్యే</span> <span class="word">త్ర్యంబకే</span> <span class="word">గౌరీ</span> <span class="word">నారాయణి</span> <span class="word">నమోస్తుతే॥</span></p>
+                    <p class="transliteration">Ōṁ sarvamaṅgala māṅgalyē śivē sarvārtha sādhikē · śaraṇyē tryambakē Gaurī Nārāyaṇi namōstutē.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> (From Devī Māhātmyam) Salutations to Nārāyaṇī — Durgā herself — who is the very source of all auspiciousness, who fulfills all purposes, who is the three-eyed Gaurī and our supreme refuge. <em>Note: "Nārāyaṇī" here is a name of Durgā, not of Lakṣmī — she who has the essence of Nārāyaṇa, the preserver.</em></p><p style="margin-top: 8px;"><strong>అర్థం:</strong> (దేవీ మాహాత్మ్యం నుండి) నారాయణీ అంటే ఇక్కడ దుర్గాదేవి — నారాయణుని శక్తిని ధరించినది. ఆమె సర్వమంగళాలకు ఆధారం, సర్వ ప్రయోజనాలను సాధించేది, శరణు కోరినవారికి రక్షకురాలు, మూడు కళ్ళు గల గౌరీ. ఆమెకు నమస్కారం.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">వక్రతుండ</span> <span class="word">మహాకాయ</span> <span class="word">సూర్యకోటిసమప్రభ।</span><br><span class="word">నిర్విఘ్నం</span> <span class="word">కురుమే</span> <span class="word">దేవ</span> <span class="word">సర్వకార్యేషు</span> <span class="word">సర్వదా॥</span></p>
+                    <p class="transliteration">Vakratunḍa mahākāya sūryakōṭi‑samaprabha · nirvighnaṁ kurumē dēva sarvakāryēṣu sarvadā.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> O Gaṇeśa, with the curved trunk (vakratuṇḍa) symbolizing the sacred syllable Oṁ, whose vast form holds the entire cosmos, whose radiance outshines ten million suns — please make all my endeavors obstacle-free, at all times.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> వంకర తొండము ఓంకారాన్ని సూచిస్తుంది; మహాకాయం అంటే విశ్వమంతటినీ తనలో ధరించిన పెద్ద శరీరం; పది కోట్ల సూర్యుల వెలుగుతో ప్రకాశించే గణేశా — నా సర్వ కార్యాలలో ఎల్లప్పుడూ విఘ్నాలు తొలగించు.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">సుబ్రహ్మణ్య</span> <span class="word">స్వామినే</span> <span class="word">నమః</span></p>
+                    <p class="transliteration">Ōṁ Śrī Subrahmaṇya Svāminē namaḥ</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Salutations to Subrahmanya (Murugan / Kārttikeya), the divine son of Śiva and Pārvatī, commander of the celestial army, bestower of wisdom and grace.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> శివ-పార్వతుల పుత్రుడు, దేవ సేనాపతి, జ్ఞానప్రదాత అయిన సుబ్రహ్మణ్య స్వామికి నమస్కారం. ఆయన వేలు (ఆయుధం) జ్ఞాన శక్తికి, నెమలి ఆహంకారాన్ని జయించడానికి ప్రతీకలు.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">గురుర్బ్రహ్మా</span> <span class="word">గురుర్విష్ణుః</span> <span class="word">గురుర్దేవో</span> <span class="word">మహేశ్వరః।</span><br><span class="word">గురుః</span> <span class="word">సాక్షాత్పరబ్రహ్మ</span> <span class="word">తస్మై</span> <span class="word">శ్రీ</span> <span class="word">గురవే</span> <span class="word">నమః॥</span></p>
+                    <p class="transliteration">Gurur‑brahmā gurur‑viṣṇuḥ gurur‑dēvō mahēśvaraḥ · guruḥ sākṣāt‑parabrahma tasmai śrī‑guravē namaḥ.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> (From Guru Gītā, Skanda Purāṇa) The Guru is Brahmā — the creator of understanding in the disciple. The Guru is Viṣṇu — the sustainer who protects the student on the path. The Guru is Maheśvara — the destroyer of ignorance. The Guru is the direct and visible form of the supreme Brahman, Parabrahma. Salutations to that illumined Guru.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> (గురు గీత, స్కంద పురాణం) గురువు బ్రహ్మ — శిష్యుని జ్ఞానానికి సృష్టికర్త. గురువు విష్ణువు — మార్గంలో రక్షించేవాడు. గురువు మహేశ్వరుడు — అజ్ఞానాన్ని నాశనం చేసేవాడు. గురువు సాక్షాత్తూ పరబ్రహ్మ స్వరూపుడు. అటువంటి శ్రీ గురువుకు నమస్కారం.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">గురు</span> <span class="word">సరస్వతి</span> <span class="word">గురు</span> <span class="word">లక్ష్మీతి</span> <span class="word">గురుదేవో</span> <span class="word">పార్వతీతి।</span><br><span class="word">గురు</span> <span class="word">సాక్షాత్పరాశక్తిః</span> <span class="word">తస్మై</span> <span class="word">శ్రీ</span> <span class="word">గురవే</span> <span class="word">నమః॥</span></p>
+                    <p class="transliteration">Guruḥ Sarasvatī guruḥ Lakṣmīti gurudēvō Pārvatīti · guruḥ sākṣāt‑Parāśaktiḥ tasmai śrī‑guravē namaḥ.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> I honor the Guru as the living embodiment of all three divine feminine forces: the wisdom-energy of Sarasvatī, the abundance-energy of Lakṣmī, and the transformative power of Pārvatī. The Guru is the visible manifestation of Parāśakti — the supreme primordial energy that underlies all creation. Salutations to that revered Guru.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> గురువు సరస్వతి — జ్ఞానశక్తి. గురువు లక్ష్మి — సమృద్ధిశక్తి. గురువు పార్వతి — పరివర్తన శక్తి. గురువు సాక్షాత్తూ పరాశక్తి — సమస్త సృష్టికి మూలమైన దివ్య స్త్రీ-తత్త్వం. అటువంటి శ్రీ గురువుకు నమస్కారం.</p></div>
+                </div>
+
+                <h3>నవగ్రహ పూజ <span class="transliteration-header">(Navagraha Pūjā)</span></h3>
+                <p class="section-intro">Honoring the nine celestial beings who influence our cosmic journey.</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">ఆదిత్యాయ</span> <span class="word">నమః</span><br><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">సోమాయ</span> <span class="word">నమః</span><br><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">భౌమాయ</span> <span class="word">నమః</span><br><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">బుధాయ</span> <span class="word">నమః</span><br><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">బృహస్పతయే</span> <span class="word">నమః</span><br><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">శుక్రాయ</span> <span class="word">నమః</span><br><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">శనైశ్చరాయ</span> <span class="word">నమః</span><br><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">రాహవే</span> <span class="word">నమః</span><br><span class="word">ఓం</span> <span class="word">శ్రీ</span> <span class="word">కేతవే</span> <span class="word">నమః</span></p>
+                    <p class="transliteration">Ōṁ Śrī Ādityāya · Sōmāya · Bhaumāya · Budhāya · Br̥haspatayē · Śukrāya · Śanaiścarāya · Rāhavē · Kētavē namaḥ.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Salutations to the nine celestial energies — Sun (Āditya: soul and authority), Moon (Soma: mind and emotions), Mars (Bhauma: courage and energy), Mercury (Budha: intelligence and communication), Jupiter (Bṛhaspati: wisdom and dharma), Venus (Śukra: love and beauty), Saturn (Śanaiścara: karma and discipline), Rāhu (the ascending lunar node: worldly ambitions) and Ketu (the descending node: liberation and spirituality). These nine forces shape our entire experience of life.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> నవగ్రహాలకు నమస్కారం — సూర్యుడు (ఆత్మ, నాయకత్వం), చంద్రుడు (మనసు, భావాలు), మంగళుడు (ధైర్యం, శక్తి), బుధుడు (బుద్ధి, సంభాషణ), గురుడు (జ్ఞానం, ధర్మం), శుక్రుడు (ప్రేమ, సౌందర్యం), శని (కర్మ, నిష్ఠ), రాహువు (సాంసారిక కోరికలు), కేతువు (ముక్తి, ఆధ్యాత్మికత). ఈ తొమ్మిది శక్తులు మన జీవిత అనుభవాన్ని నిర్ణయిస్తాయి.</p></div>
+                </div>
+
+                <h3>అర్ఘ్యం <span class="transliteration-header">(Arghya Offerings)</span></h3>
+                <p class="section-intro">Making sacred offerings to all levels of creation, from the divine energies to this very body.</p>
+                <div class="prayer-item"><p class="original-lang"><span class="word">మీ</span> <span class="word">శక్తి</span> <span class="word">స్వరూపాలకు</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Mī śakti svarūpālaku arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To all the forms of divine energy that guide me — every deity, every force, every ray of consciousness that has ever protected and nurtured this soul — I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> నన్ను నడిపించే దివ్య శక్తి స్వరూపాలన్నింటికీ — ప్రతి దేవతకు, ప్రతి దివ్యశక్తికి, ఈ ఆత్మను ఎప్పుడైనా రక్షించి పోషించిన ప్రతి చైతన్య కిరణానికి — నేను ఈ అర్ఘ్యం సమర్పిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">మీ</span> <span class="word">రాశులకు</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Mī rāśulaku arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To the twelve zodiac signs and the planetary energies that shape the circumstances of this life, I offer this sacred libation with awareness and acceptance.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ జీవితాన్ని ప్రభావితం చేసే పన్నెండు రాశులకు మరియు గ్రహ శక్తులకు — నా జన్మ పరిస్థితులను నిర్ణయించిన జ్యోతిర్మండలానికి — నేను ఈ అర్ఘ్యం జాగ్రత్తగా, కృతజ్ఞతతో సమర్పిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">గృహవాస్తు</span> <span class="word">దేవతలకు</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Gr̥havāstu dēvatalaku arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To all the Vāstu deities who guard the ten directions of this dwelling, who maintain its energetic harmony and keep it a place of peace and prosperity, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ ఇంటిని పదిదిక్కుల నుండి రక్షించే వాస్తు దేవతలకు — ఇంటిలో శాంతి, సమృద్ధి కాపాడే దివ్య శక్తులకు — నేను ఈ అర్ఘ్యం సమర్పిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">గృహవాస్తు</span> <span class="word">పురుషునికి</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Gr̥havāstu puruṣuniki arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To the Vāstu Puruṣa — the primordial being whose body is said to be the entire structure of this dwelling, who lies beneath the foundation — I offer this sacred libation, asking for his blessings and forgiveness for any unknowing transgressions.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> వాస్తు పురుషునికి — ఈ ఇంటి పూర్తి నిర్మాణమే ఎవరి శరీరమో, పునాది క్రింద శయనించిన ఆదిపురుషునికి — నా అర్ఘ్యం. తెలియకుండా జరిగిన నిర్మాణ దోషాలు క్షమించి దీవించమని ప్రార్థిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">గృహానికీ</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Gr̥hānikī arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To this dwelling itself — the walls, the roof, the threshold — which shelters this family, absorbs our grief and joy, and holds the memories of our lives, I offer this sacred libation with gratitude.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ ఇంటికే — గోడలకు, పైకప్పుకు, గడపకు — ఇక్కడ పెరిగిన ప్రేమకు, చేరిన ఆనందానికి, భరించిన దుఃఖానికి — కృతజ్ఞతగా ఈ అర్ఘ్యం సమర్పిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">ఈ</span> <span class="word">శరీరాన్ని</span> <span class="word">నడిపించే</span> <span class="word">దేవతలందరికీ</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Ī śarīrānni naḍipin̄cē dēvatalandarikhī arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To all the deities who animate and govern this body — especially the five prāṇas (prāṇa, apāna, vyāna, samāna, udāna) and the ten energy centres — I offer this sacred libation, honouring the divine intelligence that keeps this body alive.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ శరీరాన్ని నడిపించే దేవతలందరికీ — ముఖ్యంగా పంచప్రాణాలకు (ప్రాణ, అపాన, వ్యాన, సమాన, ఉదాన) — ఈ శరీరాన్ని జీవింపజేసే దివ్య శక్తిని గుర్తిస్తూ నమస్కారంగా ఈ అర్ఘ్యం సమర్పిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">ఈ</span> <span class="word">శరీరంలోని</span> <span class="word">జీవునికి</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Ī śarīranlōni jīvuniki arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To the eternal jīva — the individual soul, a spark of the infinite, that has chosen this particular body for this lifetime's journey — I offer this sacred libation with deep reverence.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ శరీరంలో నివసిస్తున్న జీవునికి — అనంత చైతన్యం నుండి వచ్చిన ఒక స్ఫులింగం, ఈ జన్మలో ఈ శరీరాన్ని ఎన్నుకొన్న ఆత్మకు — లోతైన గౌరవంతో నమస్కరిస్తూ ఈ అర్ఘ్యం సమర్పిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">ఈ</span> <span class="word">శరీరానికీ</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Ī śarīrānikī arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To this physical body — the five-element vessel (pañcabhūta śarīra) made of earth, water, fire, air, and space — which has faithfully carried this soul through this life's journey, I offer this sacred libation with gratitude and care.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ పంచభూత శరీరానికి — మట్టి, నీరు, అగ్ని, వాయువు, ఆకాశంతో నిర్మితమైన ఈ దివ్య నిలయానికి, ఈ జీవన ప్రయాణంలో ఆత్మను విశ్వాసంగా మోసిన వాహనానికి — కృతజ్ఞతగా నమస్కారంతో ఈ అర్ఘ్యం సమర్పిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">సకల</span> <span class="word">దేవత</span> <span class="word">లోకమందరికీ</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Sakala dēvatā lōkamandarikhī arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To all divine beings across all the celestial realms — the fourteen worlds from Pātāla to Satya-loka — I offer this sacred libation, honouring the vast web of consciousness that fills the cosmos.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> సకల దేవతా లోకాలలో ఉన్న అందరికీ — పాతాళ నుండి సత్యలోకం వరకు గల చతుర్దశ భువనాలలోని దివ్య సత్తులందరికీ — విశ్వాన్ని నింపే చైతన్య జాలాన్ని గౌరవిస్తూ ఈ అర్ఘ్యం సమర్పిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">సకల</span> <span class="word">ఋషి</span> <span class="word">ప్రజాపతులందరికీ</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Sakala r̥ṣi prajāpatulandarikhī arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To all the great ṛṣis who cognised the Vedic mantras and transmitted wisdom across the ages, and to all the Prajāpatis who seeded creation — I offer this sacred libation of deep reverence.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> వేద మంత్రాలను సాక్షాత్కరించి తరతరాలుగా జ్ఞానాన్ని అందించిన మహర్షులందరికీ, సృష్టికి బీజం వేసిన ప్రజాపతులందరికీ — లోతైన నమస్కారంగా ఈ అర్ఘ్యం సమర్పిస్తున్నాను.</p></div></div>
+                <div class="prayer-item"><p class="original-lang"><span class="word">సకల</span> <span class="word">పితృ</span> <span class="word">లోకమందరికీ</span> <span class="word">అర్ఘ్యం</span> <span class="word">ఇస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p><p class="transliteration">Sakala pitr̥ lōkamandarikhī arghyam istunnānu — Ōṁ Nārāyaṇāya svāhā</p><div class="meaning"><p><strong>Meaning:</strong> To all beings in all the ancestral realms — to every ancestor across every lineage, however many generations back — I offer this sacred libation, that they may receive peace, light, and liberation wherever they dwell.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> సకల పితృ లోకాలలో ఉన్న అందరికీ — ఈ జన్మలో, మునుపటి జన్మలలో, అన్ని కుటుంబ వంశాలలో ఉన్న ప్రతి పితరునికి — వారు ఎక్కడ ఉన్నా శాంతి, వెలుతురు, ముక్తి కలుగుగాకని ఈ అర్ఘ్యం సమర్పిస్తున్నాను.</p></div></div>
+
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">సర్వం</span> <span class="word">విశ్వము</span> <span class="word">జగత్</span> · <span class="word">లోకాస్సమస్తాః</span> <span class="word">సుఖినో</span> <span class="word">భవంతు</span></p>
+                    <p class="transliteration">Sarvaṁ viśvamu jagat · Lōkāssamastāḥ sukhinō bhavantu</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> May all beings in all worlds — every sentient creature, in every realm of existence, without exception — be happy and at peace. This universal prayer dissolves the boundary between self and other.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> సమస్త లోకాలలోని సమస్త జీవులు — ప్రతి ప్రాణి, ప్రతి సత్తు, అన్ని లోకాలలో, ఏ మినహాయింపు లేకుండా — సుఖంగా, శాంతిగా ఉండుగాక. ఈ సార్వత్రిక ప్రార్థన స్వంత-పర భేదాన్ని కరిగిస్తుంది.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఓం</span> <span class="word">శాంతిః</span> <span class="word">శాంతిః</span> <span class="word">శాంతిః</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p>
+                    <p class="transliteration">Ōṁ śāntiḥ śāntiḥ śāntiḥ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Om, peace, peace, peace. This final Arghya offering is made to Nārāyaṇa — the supreme reality who is the inner witness of all creation — sealing the offering section with triple peace.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఓం, శాంతి, శాంతి, శాంతి. ఈ చివరి అర్ఘ్యం నారాయణునికి అర్పించబడుతోంది — సమస్త సృష్టికి అంతర్యామి అయిన పరమ సత్యానికి — అర్ఘ్య విభాగాన్ని మూడు విధ శాంతులతో ముగిస్తున్నాను.</p></div>
+                </div>
+
+                <p class="section-intro">Prayers for karmic healing and liberation.</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఎంతమంది</span> <span class="word">పితరులు</span> <span class="word">ఎన్ని</span> <span class="word">నరకాలలో</span> <span class="word">ఉన్నారో,</span> <span class="word">వారు</span> <span class="word">అందరూ</span> <span class="word">ఉత్తమగతులకు</span> <span class="word">చేరాలని</span> <span class="word">ప్రార్థిస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p>
+                    <p class="transliteration">Entamandi pitarulu enni narakālalō unnārō, vāru andarū uttamagatulaku cērālani prārthistunnānu — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> With this offering, I pray with all my heart that every ancestor — however many may be suffering in difficult planes of existence, known and unknown to me — be liberated from that suffering and ascend to higher, peaceful realms.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ అర్ఘ్యంతో, నరకాలలో ఉన్న పితరులందరూ — నాకు తెలిసినవారు, తెలియనివారు — శాంతిగల ఉత్తమ లోకాలకు చేరాలని మనఃపూర్వకంగా ప్రార్థిస్తున్నాను.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఈ</span> <span class="word">జీవుడు</span> <span class="word">ఎన్నో</span> <span class="word">తప్పులు,</span> <span class="word">పాపాలు,</span> <span class="word">శాపాలు</span> <span class="word">చేసాడో</span> — <span class="word">ఆ</span> <span class="word">తప్పులను</span> <span class="word">క్షమించి,</span> <span class="word">మీరు</span> <span class="word">ఉత్తమగతులకు</span> <span class="word">బయలుదేరమని</span> <span class="word">ప్రార్ధిస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p>
+                    <p class="transliteration">Ī jīvuḍu ennō tappulu, pāpālu, śāpālu cēsāḍō — ā tappulanu kṣamin̄ci, mīru uttamagatulaku bayaludēramani prārthistunnānu — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> For all the mistakes, sins, and accumulated curses that this soul has created across all its lifetimes — deliberately or unknowingly — I sincerely ask for forgiveness, and pray that every being harmed by those actions may also find their way toward peace and liberation.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఈ ఆత్మ అన్ని జన్మలలో తెలిసి లేదా తెలియకుండా చేసిన తప్పులు, పాపాలు, శాపాలు — ఇవన్నీ క్షమించమని మనఃపూర్వకంగా కోరుతున్నాను; మరియు అందువల్ల హాని పొందిన ప్రతి జీవి కూడా శాంతి మరియు ముక్తి వైపు నడవాలని ప్రార్థిస్తున్నాను.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">మా</span> <span class="word">పాపాలు,</span> <span class="word">శాపాలు</span> <span class="word">కుదిరితే</span> <span class="word">క్షమించి,</span> <span class="word">లేక</span> <span class="word">విముక్తుడయ్యే</span> <span class="word">మార్గాన్ని</span> <span class="word">ప్రసాదించమని</span> <span class="word">ప్రార్థిస్తున్నాను</span> — <span class="word">ఓం</span> <span class="word">నారాయణాయ</span> <span class="word">స్వాహా</span></p>
+                    <p class="transliteration">Mā pāpālu, śāpālu kudiritē kṣamin̄ci, lēka vimuktuḍayyē mārgānni prasādin̄camani prārthistunnānu — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> I pray with humility: if our accumulated sins and curses can be forgiven, may they be fully forgiven. And if the weight of karma is such that forgiveness alone is not enough, then may the divine grace open before us a clear path — through sādhanā, service, or grace — toward complete liberation from every karmic burden.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> వినయంగా ప్రార్థిస్తున్నాను: మా పాపాలు, శాపాలు క్షమించడం సాధ్యమైతే — పూర్తిగా క్షమించబడుగాక. వాటి బరువు అంత గొప్పదైతే — సాధన, సేవ, లేదా దయ ద్వారా — ప్రతి కర్మ బంధం నుండి విముక్తికి స్పష్టమైన మార్గం ప్రసాదించబడుగాక.</p></div>
+                </div>
+
+                <p class="section-intro">Invoking divine wisdom and offering all actions to the supreme.</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఓం</span> <span class="word">భూర్భువఃసువః</span> <span class="word">తత్సవితుర్వరేణ్యం</span> <span class="word">భర్గో</span> <span class="word">దేవస్య</span> <span class="word">ధీమహి</span> <span class="word">ధియో</span> <span class="word">యో</span> <span class="word">నః</span> <span class="word">ప్రచోదయాత్</span></p>
+                    <p class="transliteration">Ōṁ bhūr bhuvaḥ svaḥ · tat savitur varēṇyaṁ · bhargō dēvasya dhīmahi · dhiyō yō naḥ pracōdayāt.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> (Gāyatrī Mantra, Rig Veda 3.62.10) Oṁ — we meditate on the supreme light of the divine Creator (Savitṛ) that pervades and animates the three realms of existence: bhūr (earth), bhuvaḥ (atmosphere), svaḥ (heaven). May that radiant divine intelligence awaken and illuminate our inner intellect so that we may know the truth.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> (గాయత్రీ మంత్రం, ఋగ్వేద 3.62.10) ఓం — భూ, భువ, స్వర్లోకాలను వ్యాపించిన సవితృ దేవుని దివ్య జ్యోతిని మనం ధ్యానిస్తున్నాము. ఆ పరమ దివ్య చేతన మన బుద్ధిని జ్ఞానంతో వెలిగించుగాక — సత్యాన్ని స్పష్టంగా చూడగలిగేలా చేయుగాక.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఓం</span> <span class="word">సరస్వతి</span> <span class="word">నమస్తుభ్యం</span> <span class="word">వరదే</span> <span class="word">కామరూపిణి</span> · <span class="word">విద్యారంభం</span> <span class="word">కరిష్యామి</span> <span class="word">సిద్ధిః</span> <span class="word">భవతు</span> <span class="word">మే</span> <span class="word">సదా</span></p>
+                    <p class="transliteration">Ōṁ Sarasvati namastubhyam varadē kāmarūpiṇi · vidyārambhaṁ kariṣyāmi siddhiḥ bhavatu mē sadā.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Salutations to Sarasvatī — the goddess of speech, wisdom, arts, and learning, whose form is pure white representing the purity of knowledge. She is the boon-giver (varadā) and the wish-fulfiller (kāmarūpiṇī). As I take up this endeavor, may I always have her grace and may all my efforts bear fruit.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> సరస్వతి దేవికి నమస్కారం — వాక్కు, జ్ఞానం, కళలు, విద్యలకు అధిష్ఠాన దేవత. ఆమె స్వచ్ఛమైన తెల్లని రూపం జ్ఞానపు స్వచ్ఛతకు ప్రతీక. వరదాయిని, కామరూపిణి అయిన ఆమె అనుగ్రహంతో ఈ కార్యాన్ని ప్రారంభిస్తున్నాను — నా ప్రయత్నాలన్నీ సఫలమగుగాక.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">బ్రహ్మార్పణం</span> <span class="word">బ్రహ్మ</span> <span class="word">హవిర్బ్రహ్మాగ్నౌ</span> <span class="word">బ్రహ్మణా</span> <span class="word">హుతమ్</span> · <span class="word">బ్రహ్మైవ</span> <span class="word">తేన</span> <span class="word">గంతవ్యం</span> <span class="word">బ్రహ్మకర్మసమాధినా</span></p>
+                    <p class="transliteration">Brahmārpaṇaṁ brahma havir brahmāgnau brahmaṇā hutam · brahmaiva tēna gantavyaṁ brahmakarmasamādhinā.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> (Bhagavad Gītā 4.24) The one who offers is Brahman; the offering itself is Brahman; the sacred fire receiving it is Brahman; and the act of offering is Brahman. One who is absorbed in brahmakarmasamādhī — seeing every action as divine worship — is surely destined to reach Brahman. This verse transforms every act into a sacred offering.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> (భగవద్గీత 4.24) అర్పించేవాడు బ్రహ్మ; అర్పించే వస్తువు బ్రహ్మ; బ్రహ్మ అగ్నిలో అర్పించడమూ బ్రహ్మయే; ప్రతి కర్మను బ్రహ్మార్పణంగా చేసే వ్యక్తి నిశ్చయంగా బ్రహ్మాన్ని చేరుకుంటాడు. ఈ శ్లోకం ప్రతి చర్యను పవిత్ర అర్పణంగా మారుస్తుంది.</p></div>
+                </div>
+
+                <h3>సమాప్తి <span class="transliteration-header">(Samāpti)</span></h3>
+                <p class="section-intro">అందరికీ ఆశీర్వాదాలతో ప్రార్థనను ముగించడం. — Concluding the prayer with blessings for all.</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">అమృతమస్తు</span> · <span class="word">విజయోస్తు</span> · <span class="word">శుభమస్తు</span></p>
+                    <p class="transliteration">Amr̥tamastu · Vijayōstu · Śubhamastu</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> May there be immortality, may there be victory, may there be all auspiciousness.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> అమరత్వం కలుగుగాక · విజయం కలుగుగాక · శుభం కలుగుగాక — ఈ మూడు ఆశీర్వాదాలు మనసు, వాక్కు, కర్మలలో పరిపూర్ణత కోసం మొత్తం ఉనికిని ఆశీర్వదిస్తాయి.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">శ్రీలక్ష్మీనారాయణ</span> <span class="word">కటాక్ష</span> <span class="word">సిద్ధిరస్తు</span></p>
+                    <p class="transliteration">Śrī Lakṣmī-Nārāyaṇa kaṭākṣa siddhirastu</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> May the gracious, sidelong glance of Śrī Lakṣmī and Nārāyaṇa bestow all attainment and fulfilment.</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> లక్ష్మీదేవి మరియు నారాయణుని దయాదృష్టి ఎల్లప్పుడూ మన మీద ఉండి, జీవితంలో సకల సిద్ధులూ — ధనం, ఆరోగ్యం, జ్ఞానం, ముక్తి — ప్రసాదించుగాక.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ఓం</span> <span class="word">శాంతిః</span> <span class="word">శాంతిః</span> <span class="word">శాంతిః</span></p>
+                    <p class="transliteration">Ōṁ śāntiḥ śāntiḥ śāntiḥ</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Om, peace, peace, peace. The three-fold invocation of śānti removes the three sources of suffering: ādhyātmika (self), ādhibhautika (world), and ādhidaivika (cosmic).</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> ఓం, శాంతి, శాంతి, శాంతి — ఈ మూడుసార్లు పఠించే శాంతి మూడు విధాల తాపాలను — ఆధ్యాత్మిక, ఆధిభౌతిక, ఆధిదైవిక — శమింపజేస్తుంది. సమస్త కష్టాలు తొలగి నిత్యశాంతి కలుగుగాక.</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang muted">(<span class="word">అవసరమైతే</span> <span class="word">మీ</span> <span class="word">కోరికను</span> <span class="word">ప్రార్థించండి</span>)</p>
+                    <p class="transliteration">(Avasaramaitē mī kōrikanu prārthin̄caṇḍi)</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> (Here you may offer your personal prayers and heartfelt intentions to the divine.)</p><p style="margin-top: 8px;"><strong>అర్థం:</strong> (ఇక్కడ మీ వ్యక్తిగత కోరికలు, ప్రార్థనలు భగవంతునికి నివేదించండి — మనసులో గట్టిగా నిర్ణయించుకొని చెప్పండి.)</p></div>
+                </div>
+            `,
+
+            hi: `
+                <h3>संकल्पम् <span class="transliteration-header">(Saṅkalpam)</span></h3>
+                <p class="section-intro">पूजा के लिए पवित्र संकल्प करना।</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">स्वामी,</span> <span class="word">इस</span> <span class="word">जीव</span> <span class="word">ने</span> <span class="word">जितने</span> <span class="word">युगों</span> <span class="word">से</span> <span class="word">भटक</span> <span class="word">चुका</span> <span class="word">है,</span> <span class="word">उन</span> <span class="word">सब</span> <span class="word">लोगों</span> <span class="word">और</span> <span class="word">उनके</span> <span class="word">परिवार</span> <span class="word">की</span> <span class="word">ओर</span> <span class="word">से</span> <span class="word">मैं</span> <span class="word">यह</span> <span class="word">पूजा</span> <span class="word">कर</span> <span class="word">रहा</span> <span class="word">हूँ।</span></p>
+                    <p class="transliteration">Swāmī, is jīv ne jitne yugon se bhaṭak cukā hai … un sab logon aur unke parivār kī or se yah pūjā kar rahā hū̃.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> I perform this sacred rite on behalf of this soul and all its associated family lines, across all its journeys through the ages.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> मैं यह पवित्र अनुष्ठान इस आत्मा और इसके सभी संबंधित वंशों की ओर से, युगों-युगों की यात्रा में, करता हूँ।</p></div>
+                </div>
+
+                <h3>आचमनम् <span class="transliteration-header">(Ācamanam)</span></h3>
+                <p class="section-intro">मुख्य पूजा से पहले शुद्धि का अनुष्ठान।</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">केशवाय</span> <span class="word">स्वाहा</span><br><span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span><br><span class="word">ॐ</span> <span class="word">माधवाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Ōṁ Keśavāya svāhā · Ōṁ Nārāyaṇāya svāhā · Ōṁ Mādhavāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> With these three names of Lord Vishnu, I sip this water and purify myself for this prayer.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> भगवान विष्णु के इन तीन नामों के साथ, मैं इस जल का आचमन करता हूँ और इस पूजा के लिए स्वयं को शुद्ध करता हूँ।</p></div>
+                </div>
+
+                <h3>आवाहनम् <span class="transliteration-header">(Āvāhanam)</span></h3>
+                <p class="section-intro">पूजा के पवित्र तत्वों में दिव्य उपस्थिति का आवाहन करना।</p>
+                <div class="prayer-item">
+                    <p class="original-lang">[<span class="word">जल</span>] <span class="word">गंगा,</span> <span class="word">यमुना,</span> <span class="word">कृष्णा,</span> <span class="word">गोदावरी,</span> <span class="word">वैतरणी</span> <span class="word">आदि</span> <span class="word">पुण्य</span> <span class="word">नदियों</span> <span class="word">का</span> <span class="word">यहाँ</span> <span class="word">आवाहन</span> <span class="word">हो।</span><br>[<span class="word">लिंग</span>] <span class="word">काशी,</span> <span class="word">गया,</span> <span class="word">कांची,</span> <span class="word">कामाक्षी</span> <span class="word">आदि</span> <span class="word">पितृमोक्ष</span> <span class="word">क्षेत्रों</span> <span class="word">का</span> <span class="word">यहाँ</span> <span class="word">आवाहन</span> <span class="word">हो।</span></p>
+                    <p class="transliteration">[Jal] Gaṅgā, Yamunā, Kṛṣṇā, Godāvarī, Vaitaraṇī … āvāhan ho.<br>[Liṅg] Kāśī, Gayā, Kāñcī, Kāmākṣī … āvāhan ho.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To sanctify these ritual elements, I invoke the essence of the sacred rivers into this water, and the spiritual energy of the great mokṣa-kṣētras into this liṅga.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> इन अनुष्ठानिक तत्वों को पवित्र करने के लिए, मैं इस जल में पवित्र नदियों के सार और इस लिंग में महान मोक्ष-क्षेत्रों की आध्यात्मिक ऊर्जा का आवाहन करता हूँ।</p></div>
+                </div>
+
+                <h3>पूजा प्रारम्भ <span class="transliteration-header">(Pūjā Prārambh)</span></h3>
+                <p class="section-intro">मुख्य देवताओं की प्रार्थना के साथ मुख्य पूजा का आरम्भ।</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">वागर्थाविव</span> <span class="word">सम्पृक्तौ</span> <span class="word">वागर्थप्रतिपत्तये।</span><br><span class="word">जगतः</span> <span class="word">पितरौ</span> <span class="word">वन्दे</span> <span class="word">पार्वतीपरमेश्वरौ॥</span></p>
+                    <p class="transliteration">Vāgarthāviva sampṛktau vāgartha pratipattayē · jagataḥ pitarau vandē Pārvatī Parameśvarau.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> For true understanding, I bow to Pārvatī and Parameśvara—the divine parents of the universe—who are as inseparably united as a word and its meaning.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> यथार्थ ज्ञान के लिए, मैं ब्रह्मांड के दिव्य माता-पिता, पार्वती और परमेश्वर को प्रणाम करता हूँ, जो शब्द और उसके अर्थ की तरह अविभाज्य रूप से जुड़े हुए हैं।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">त्र्यम्बकं</span> <span class="word">यजामहे</span> <span class="word">सुगन्धिं</span> <span class="word">पुष्टिवर्धनम्।</span><br><span class="word">उर्वारुकमिव</span> <span class="word">बन्धनान्</span> <span class="word">मृत्योर्मुक्षीय</span> <span class="word">मामृतात्॥</span></p>
+                    <p class="transliteration">Ōṁ tryambakaṁ yajāmahē sugandhiṁ puṣṭivardhanam · urvārukamiva bandhanān mṛtyōrmukṣīya māmr̥tāt.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> We worship the Three-Eyed Lord who nourishes all beings. May he liberate us from the bondage of mortality for the sake of immortality, as a cucumber is effortlessly severed from its vine.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> (महामृत्युंजय मंत्र — ऋग्वेद 7.59.12) हम उन त्रिनेत्रधारी शिव की पूजा करते हैं जो सभी प्राणियों को सुगंध और पोषण देते हैं। पकी हुई ककड़ी जैसे अनायास अपनी बेल से अलग हो जाती है, वैसे ही हमें मृत्यु के बंधन से मुक्त करके अमृतत्व की ओर ले चलें। यह प्रार्थना एक बार मृत्यु से बचने के लिए नहीं, बल्कि शाश्वत अमर स्वभाव — अमृतम् — को पाने के लिए है।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">सर्वमंगल</span> <span class="word">मांगल्ये</span> <span class="word">शिवे</span> <span class="word">सर्वार्थ</span> <span class="word">साधिके।</span><br><span class="word">शरण्ये</span> <span class="word">त्र्यंबके</span> <span class="word">गौरी</span> <span class="word">नारायणी</span> <span class="word">नमोऽस्तुते॥</span></p>
+                    <p class="transliteration">Ōṁ sarvamaṅgala māṅgalyē śivē sarvārtha sādhikē · śaraṇyē tryambakē Gaurī Nārāyaṇī namōstutē.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Salutations to the Divine Mother, the source of all auspiciousness, who fulfills all purposes. She is our ultimate refuge, the radiant three-eyed Gauri.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> (देवी माहात्म्य से) नारायणी यहाँ दुर्गा का नाम है — नारायण की शक्ति को धारण करने वाली। वे सभी मंगलों की स्रोत, सभी प्रयोजनों को पूरा करने वाली, हमारी परम शरणदात्री, त्रिनेत्र गौरी हैं। <em>(ध्यान दें: "नारायणी" यहाँ लक्ष्मी नहीं, दुर्गा का विशेषण है।)</em></p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">वक्रतुण्ड</span> <span class="word">महाकाय,</span> <span class="word">सूर्यकोटि</span> <span class="word">समप्रभ।</span><br><span class="word">निर्विघ्नं</span> <span class="word">कुरु</span> <span class="word">मे</span> <span class="word">देव,</span> <span class="word">सर्वकार्येषु</span> <span class="word">सर्वदा॥</span></p>
+                    <p class="transliteration">Vakratuṇḍa mahākāya sūryakōṭi‑samaprabha · nirvighnaṁ kuru mē dēva sarvakāryēṣu sarvadā.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> O Lord Gaṇeśa, with the brilliance of ten million suns, please remove all obstacles from my endeavors, always.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> हे भगवान गणेश, करोड़ों सूर्यों के तेज से युक्त, कृपया मेरे सभी प्रयासों से हमेशा सभी बाधाओं को दूर करें।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">सुब्रह्मण्य</span> <span class="word">स्वामिने</span> <span class="word">नमः</span></p>
+                    <p class="transliteration">Ōṁ Śrī Subrahmaṇya Svāminē namaḥ</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Salutations to the divine Lord Subrahmanya.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> दिव्य भगवान सुब्रह्मण्य को नमस्कार।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">गुरुर्ब्रह्मा</span> <span class="word">गुरुर्विष्णुः</span> <span class="word">गुरुर्देवो</span> <span class="word">महेश्वरः।</span><br><span class="word">गुरुः</span> <span class="word">साक्षात्परं</span> <span class="word">ब्रह्म</span> <span class="word">तस्मै</span> <span class="word">श्री</span> <span class="word">गुरवे</span> <span class="word">नमः॥</span></p>
+                    <p class="transliteration">Gurur‑brahmā gurur‑viṣṇuḥ gurur‑dēvō mahēśvaraḥ · guruḥ sākṣāt‑paraṁ brahma tasmai śrī‑guravē namaḥ.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> I honor the Guru, who is the creative force of Brahmā, the sustaining force of Viṣṇu, and the transformative force of Maheśvara. The Guru is the visible form of the ultimate reality. Salutations to that revered Guru.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> मैं गुरु का सम्मान करता हूँ, जो ब्रह्मा की सृजनात्मक शक्ति, विष्णु की पालक शक्ति और महेश्वर की परिवर्तनकारी शक्ति हैं। गुरु परम सत्य का साकार रूप हैं। उन पूज्य गुरु को नमस्कार।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">गुरुः</span> <span class="word">सरस्वती</span> <span class="word">गुरुर्लक्ष्मीति</span> <span class="word">गुरुर्देवो</span> <span class="word">पार्वतीति।</span><br><span class="word">गुरुः</span> <span class="word">साक्षात्पराशक्तिः</span> <span class="word">तस्मै</span> <span class="word">श्री</span> <span class="word">गुरवे</span> <span class="word">नमः॥</span></p>
+                    <p class="transliteration">Guruḥ Sarasvatī guruḥ Lakṣmīti gururdēvō Pārvatīti · guruḥ sākṣāt‑Parāśaktiḥ tasmai śrī‑guravē namaḥ.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> I honor the Guru as the divine feminine—the wisdom of Sarasvatī, the abundance of Lakṣmī, and the power of Pārvatī. The Guru is the embodiment of the supreme cosmic energy (Parāśakti).</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> मैं गुरु को दिव्य स्त्री-शक्ति के रूप में सम्मान देता हूँ — सरस्वती का ज्ञान, लक्ष्मी की समृद्धि, और पार्वती की शक्ति। गुरु साक्षात् पराशक्ति — समस्त ब्रह्मांड की मूल दिव्य ऊर्जा — के अवतार हैं। ऐसे श्री गुरु को नमस्कार।</p></div>
+                </div>
+
+                <h3>नवग्रह पूजनम् <span class="transliteration-header">(Navagraha Pūjan)</span></h3>
+                <p class="section-intro">हमारी ब्रह्मांडीय यात्रा को प्रभावित करने वाले नौ दिव्य सत्ताओं का सम्मान।</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">आदित्याय</span> <span class="word">नमः</span><br><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">सोमाय</span> <span class="word">नमः</span><br><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">भौमाय</span> <span class="word">नमः</span><br><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">बुधाय</span> <span class="word">नमः</span><br><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">बृहस्पतये</span> <span class="word">नमः</span><br><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">शुक्राय</span> <span class="word">नमः</span><br><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">शनैश्चराय</span> <span class="word">नमः</span><br><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">राहवे</span> <span class="word">नमः</span><br><span class="word">ॐ</span> <span class="word">श्री</span> <span class="word">केतवे</span> <span class="word">नमः</span></p>
+                    <p class="transliteration">Ōṁ Śrī Ādityāya · Sōmāya · Bhaumāya · Budhāya · Br̥haspatayē · Śukrāya · Śanaiścarāya · Rāhavē · Kētavē namaḥ.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Salutations to the nine celestial energies: Sun (Āditya), Moon (Soma), Mars (Bhauma), Mercury (Budha), Jupiter (Bṛhaspati), Venus (Śukra), Saturn (Śanaiścara), and the lunar nodes Rahu and Ketu.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> नौ दिव्य शक्तियों को नमस्कार: सूर्य (आदित्य), चंद्र (सोम), मंगल (भौम), बुध, बृहस्पति, शुक्र, शनि, और चंद्र आसंधि राहु और केतु।</p></div>
+                </div>
+
+                <h3>अर्घ्य <span class="transliteration-header">(Arghya Offerings)</span></h3>
+                <p class="section-intro">दिव्य शक्तियों से लेकर इस शरीर तक, सृष्टि के सभी स्तरों पर पवित्र अर्पण।</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">आपके</span> <span class="word">शक्ति‑स्वरूप</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Āpake śakti‑svarūp ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To all the forms of divine energy that guide me, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> मेरा मार्गदर्शन करने वाली दिव्य ऊर्जा के सभी स्वरूपों को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">आपकी</span> <span class="word">राशियों</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Āpkī rāśiyoṁ ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To the celestial energies of the zodiac that influence this life, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> इस जीवन को प्रभावित करने वाली राशियों की दिव्य ऊर्जाओं को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">गृहवास्तु</span> <span class="word">देवताओं</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Gr̥havāstu devatāoṁ ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To all the Vāstu deities who protect this dwelling, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> इस निवास की रक्षा करने वाले सभी वास्तु देवताओं को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">गृहवास्तु</span> <span class="word">पुरुष</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Gr̥havāstu puruṣ ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To the Vāstu Puruṣa, the conscious guardian of this dwelling, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> इस निवास के सचेतन संरक्षक, वास्तु पुरुष को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">गृह</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Gr̥h ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To this dwelling itself, which provides shelter and peace, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> आश्रय और शांति प्रदान करने वाले इस निवास को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">इस</span> <span class="word">शरीर</span> <span class="word">को</span> <span class="word">चलाने</span> <span class="word">वाले</span> <span class="word">देवताओं</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Is śarīr ko calāne vāle devatāoṁ ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To all the deities who reside within and govern this body, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> इस शरीर के भीतर निवास करने वाले और इसे संचालित करने वाले सभी देवताओं को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">इस</span> <span class="word">शरीर</span> <span class="word">के</span> <span class="word">जीव</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Is śarīr ke jīv ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To the eternal soul (jīva) that animates this body, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> इस शरीर को चेतन करने वाली शाश्वत आत्मा (जीव) को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">इस</span> <span class="word">शरीर</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Is śarīr ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To this physical body, the sacred vessel for this life's journey, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> इस जीवन यात्रा के पवित्र पात्र, इस भौतिक शरीर को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">सकल</span> <span class="word">देवताओं</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Sakal devatāoṁ ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To all beings in all the celestial realms, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> सभी दिव्य लोकों के सभी प्राणियों को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">सकल</span> <span class="word">ऋषि</span> <span class="word">एवं</span> <span class="word">प्रजापतियों</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Sakal r̥ṣi evaṁ prajāpatiyoṁ ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To all the great sages and progenitors of existence, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> सृष्टि के सभी महान ऋषियों और प्रजापतियों को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">सकल</span> <span class="word">पितृलोक</span> <span class="word">को</span> <span class="word">मैं</span> <span class="word">अर्घ्य</span> <span class="word">देता</span> <span class="word">हूँ</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Sakal pitr̥lok ko maiṁ arghya detā hū̃ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> To all beings in all the ancestral realms, I offer this sacred libation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> सभी पितृ लोकों के सभी प्राणियों को, मैं यह पवित्र अर्घ्य अर्पित करता हूँ।</p></div>
+                </div>
+
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">सर्वं</span> <span class="word">विश्वं</span> <span class="word">जगत्</span> · <span class="word">लोकाः</span> <span class="word">समस्ताः</span> <span class="word">सुखिनो</span> <span class="word">भवन्तु</span></p>
+                    <p class="transliteration">Sarvaṁ viśvaṁ jagat · Lōkāḥ samastāḥ sukhinō bhavantu</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> May all beings in all worlds be happy and at peace.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> सभी लोकों के सभी प्राणी सुखी और शांत हों।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">शान्तिः</span> <span class="word">शान्तिः</span> <span class="word">शान्तिः</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Ōṁ śāntiḥ śāntiḥ śāntiḥ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Om, peace, peace, peace. This final offering is made to the supreme reality, Nārāyaṇa.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> ॐ, शांति, शांति, शांति। यह अंतिम अर्पण परम सत्य, नारायण को किया जाता है।</p></div>
+                </div>
+
+                <p class="section-intro">कर्म उपचार और मुक्ति के लिए प्रार्थना।</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">स्वामी,</span> <span class="word">जितने</span> <span class="word">भी</span> <span class="word">पितृ</span> <span class="word">नरकों</span> <span class="word">में</span> <span class="word">हैं,</span> <span class="word">वे</span> <span class="word">सब</span> <span class="word">उत्तम</span> <span class="word">गति</span> <span class="word">को</span> <span class="word">प्राप्त</span> <span class="word">हों</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Svāmī, jitne bhī pitr̥ narakoṁ meṁ haiṁ, ve sab uttam gati ko prāpt hoṁ — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> With this offering, I pray that all ancestors, wherever they may be, are liberated from suffering and ascend to higher realms of peace.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> इस अर्पण के साथ, मैं प्रार्थना करता हूँ कि सभी पूर्वज, जहाँ कहीं भी हों, पीड़ा से मुक्त हों और शांति के उच्च लोकों में पहुँचें।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">स्वामी,</span> <span class="word">इस</span> <span class="word">जीव</span> <span class="word">ने</span> <span class="word">जितने</span> <span class="word">पाप,</span> <span class="word">अपराध</span> <span class="word">और</span> <span class="word">दोष</span> <span class="word">किये</span> <span class="word">हैं,</span> <span class="word">सब</span> <span class="word">क्षमा</span> <span class="word">हों</span> <span class="word">और</span> <span class="word">उत्तम</span> <span class="word">गति</span> <span class="word">मिले</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Svāmī, is jīv ne jitne pāp, aparādh aur doṣ kiye haiṁ, sab kṣamā hoṁ aur uttam gati mile — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> For all the mistakes, sins, and curses committed by this soul throughout its journey, I ask for forgiveness and pray that all affected beings may proceed towards liberation.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> इस आत्मा द्वारा अपनी यात्रा में की गई सभी भूलों, पापों और श्रापों के लिए, मैं क्षमा माँगता हूँ और प्रार्थना करता हूँ कि सभी प्रभावित प्राणी मुक्ति की ओर बढ़ें।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">हमारे</span> <span class="word">पाप</span> <span class="word">और</span> <span class="word">शाप</span> <span class="word">यदि</span> <span class="word">सम्भव</span> <span class="word">हो</span> <span class="word">तो</span> <span class="word">क्षमा</span> <span class="word">हों,</span> <span class="word">अन्यथा</span> <span class="word">मुक्ति</span> <span class="word">का</span> <span class="word">मार्ग</span> <span class="word">प्राप्त</span> <span class="word">हो</span> — <span class="word">ॐ</span> <span class="word">नारायणाय</span> <span class="word">स्वाहा</span></p>
+                    <p class="transliteration">Hamāre pāp aur śāp yadi sambhav ho to kṣamā hoṁ, anyathā mukti kā mārg prāpt ho — Ōṁ Nārāyaṇāya svāhā</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> I pray that our own sins and curses be forgiven; and if not, may we be granted the grace of a path toward freedom from them.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> मैं प्रार्थना करता हूँ कि हमारे अपने पाप और श्राप क्षमा कर दिए जाएँ; और यदि नहीं, तो हमें उनसे मुक्ति का मार्ग प्रदान करने की कृपा की जाए।</p></div>
+                </div>
+                
+                <p class="section-intro">दिव्य ज्ञान का आवाहन करना और सभी कर्मों को परमात्मा को अर्पित करना।</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">भूर्भुవःस्वः</span> <span class="word">तत्सवितुर्वरेण्यम्</span> <span class="word">भर्गो</span> <span class="word">देवस्य</span> <span class="word">धीमहि</span> <span class="word">धियो</span> <span class="word">यो</span> <span class="word">नः</span> <span class="word">प्रचोदयात्</span></p>
+                    <p class="transliteration">Ōṁ bhūr bhuvaḥ svaḥ · tat savitur varēṇyaṁ · bhargō dēvasya dhīmahi · dhiyō yō naḥ pracōdayāt.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> (Gāyatrī Mantra) We meditate on the divine light of the Creator that pervades all realms. May that supreme consciousness illuminate our intellect.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> (गायत्री मंत्र) हम सभी लोकों में व्याप्त सृष्टिकर्ता के दिव्य प्रकाश पर ध्यान करते हैं। वह परम चेतना हमारी बुद्धि को प्रकाशित करे।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">सरस्वति</span> <span class="word">नमस्तुभ्यं,</span> <span class="word">वरदे</span> <span class="word">कामरूपिणि</span> · <span class="word">विद्यारम्भं</span> <span class="word">करिष्यामि,</span> <span class="word">सिद्धिर्भवतु</span> <span class="word">मे</span> <span class="word">सदा</span></p>
+                    <p class="transliteration">Ōṁ Sarasvatī namastubhyam varadē kāmarūpiṇi · vidyārambhaṁ kariṣyāmi, siddhir bhavatu mē sadā.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Salutations to Goddess Sarasvatī, the giver of boons and knowledge. As I begin my endeavor (of life and learning), may I always be granted success in my efforts.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> वरदान और ज्ञान की देवी सरस्वती को प्रणाम। जब मैं अपने प्रयास (जीवन और सीखने का) शुरू करता हूँ, तो मेरे प्रयासों में हमेशा सफलता मिले।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">ब्रह्मार्पणं</span> <span class="word">ब्रह्म</span> <span class="word">हविर्</span> <span class="word">ब्रह्माग्नौ</span> <span class="word">ब्रह्मणा</span> <span class="word">हुतम्</span> · <span class="word">ब्रह्मैव</span> <span class="word">तेन</span> <span class="word">गन्तव्यं</span> <span class="word">ब्रह्मकर्मसमाधिना</span></p>
+                    <p class="transliteration">Ōṁ brahmārpaṇaṁ brahma havir brahmāgnau brahmaṇā hutam · brahmaiva tēna gantavyaṁ brahmakarmasamādhinā.</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> This entire process—the offerer, the offering, the fire, and the act of offering—is all Brahman. One who sees the divine in every action is destined to realize the divine.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> (भगवद्गीता 4.24) अर्पण करने वाला ब्रह्म है; अर्पण ब्रह्म है; ब्रह्म की अग्नि में ब्रह्म द्वारा अर्पण किया जाता है। जो ब्रह्मकर्मसमाधि में — प्रत्येक कर्म को दिव्य अर्चना मानकर — स्थित रहता है, वह निश्चित रूप से ब्रह्म को प्राप्त होता है। यह श्लोक हर कार्य को पवित्र अर्पण में बदल देता है।</p></div>
+                </div>
+
+                <h3>समापन <span class="transliteration-header">(Samāpan)</span></h3>
+                <p class="section-intro">सभी के लिए आशीर्वाद के साथ प्रार्थना का समापन।</p>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">अमृतमस्तु</span> · <span class="word">विजयोस्तु</span> · <span class="word">शुभमस्तु</span></p>
+                    <p class="transliteration">Amr̥tamastu · Vijayōstu · Śubhamastu</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> May there be immortality, may there be victory, may there be auspiciousness.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> अमरता हो, विजय हो, शुभता हो।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">श्री</span> <span class="word">लक्ष्मीनारायण</span> <span class="word">कटाक्ष</span> <span class="word">सिद्धिरस्तु</span></p>
+                    <p class="transliteration">Śrī Lakṣmīnārāyaṇa kaṭākṣa siddhirastu</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> May the benevolent grace of Śrī Lakṣmī and Nārāyaṇa be fully realized.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> श्री लक्ष्मी और नारायण की कृपादृष्टि पूर्ण रूप से प्राप्त हो।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang"><span class="word">ॐ</span> <span class="word">शान्तिः</span> <span class="word">शान्तिः</span> <span class="word">शान्तिः</span></p>
+                    <p class="transliteration">Ōṁ śāntiḥ śāntiḥ śāntiḥ</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> Om, peace, peace, peace.</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> ॐ, शांति, शांति, शांति।</p></div>
+                </div>
+                <div class="prayer-item">
+                    <p class="original-lang muted">(<span class="word">यदि</span> <span class="word">कोई</span> <span class="word">विशेष</span> <span class="word">इच्छा</span> <span class="word">हो</span> <span class="word">तो</span> <span class="word">यहाँ</span> <span class="word">प्रार्थना</span> <span class="word">करें</span>)</p>
+                    <p class="transliteration">(Yadi koī viśeṣ icchā ho to yahā̃ prārthanā kareṁ)</p>
+                    <div class="meaning"><p><strong>Meaning:</strong> (Here you may offer your personal prayers and intentions).</p><p style="margin-top: 8px;"><strong>अर्थ:</strong> (यहाँ आप अपनी व्यक्तिगत प्रार्थनाएँ और इरादे प्रस्तुत कर सकते हैं)।</p></div>
+                </div>
+            `
+        };
+
+        // -------- UI helpers --------
+        // Bug 4 fix: _customTitle persists user-entered title across language switches.
+        // applySettings() sets this; switchLanguage reads it instead of overwriting.
+        let _customTitle = '';
+
+        function switchLanguage(lang) {
+            const te = document.getElementById('te');
+            const hi = document.getElementById('hi');
+            const titleEl = document.getElementById('page-title');
+            te.classList.remove('active');
+            hi.classList.remove('active');
+            document.getElementById('btn-te').classList.remove('active');
+            document.getElementById('btn-hi').classList.remove('active');
+
+            // Use custom title if set; else use language default
+            const teTitle = _customTitle || 'సర్వత్ర పూజ విధానం';
+            const hiTitle = _customTitle || 'सर्वत्र पूजा पद्धति';
+
+            if (lang === 'te') { 
+                te.classList.add('active'); 
+                document.getElementById('btn-te').classList.add('active'); 
+                titleEl.innerHTML = teTitle + '<span class="transliteration-title">Sarvatra Pūjā Vidhānaṁ</span>';
+            }
+            if (lang === 'hi') { 
+                hi.classList.add('active'); 
+                document.getElementById('btn-hi').classList.add('active'); 
+                titleEl.innerHTML = hiTitle + '<span class="transliteration-title">Sarvatra Pūjā Paddhati</span>';
+            }
+            localStorage.setItem('sarvatra_lang', lang);
+        }
+
+        function toggleMeanings() {
+            const wrap = document.getElementById('main-container');
+            wrap.classList.toggle('show-meanings');
+            localStorage.setItem('sarvatra_meanings', wrap.classList.contains('show-meanings') ? '1' : '0');
+        }
+
+        // Modal helpers
+        function openHelpModal(){ document.getElementById('helpModal').style.display = 'block'; }
+        function closeHelpModal(){ document.getElementById('helpModal').style.display = 'none'; }
+        function openSettingsModal(){
+            // Bug 9 fix: read from _customTitle instead of fragile childNodes[0].nodeValue
+            document.getElementById('titleInput').value = _customTitle || '';
+            document.getElementById('defaultLang').value = document.getElementById('btn-hi').classList.contains('active') ? 'hi' : 'te';
+            document.getElementById('settingsModal').style.display = 'block';
+        }
+        function closeSettingsModal(){ document.getElementById('settingsModal').style.display = 'none'; }
+
+        function applySettings(){
+            const t = document.getElementById('titleInput').value.trim();
+            // Bug 4 fix: save custom title so switchLanguage doesn't overwrite it
+            _customTitle = t || '';
+            const def = document.getElementById('defaultLang').value;
+            switchLanguage(def);  // now reads _customTitle internally
+            closeSettingsModal();
+        }
+
+        function saveAsFile(){
+            const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html;charset=utf-8'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'Sarvatra_Pooja.html';
+            document.body.appendChild(a); a.click(); a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        // -------- Word Tooltip Logic --------
+        function initializeTooltips() {
+            const tooltip = document.getElementById('word-tooltip');
+            if (!tooltip) return;
+            document.querySelectorAll('.word').forEach(word => {
+                word.addEventListener('mouseenter', e => {
+                    const key = e.target.textContent.replace(/[।,।॥;:]/g, '');
+                    const meaning = wordMeanings[key];
+                    if (meaning) {
+                        tooltip.textContent = meaning;
+                        tooltip.style.display = 'block';
+                    }
+                });
+                word.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+                word.addEventListener('mousemove', e => {
+                    tooltip.style.left = (e.pageX + 15) + 'px';
+                    tooltip.style.top = (e.pageY - 30) + 'px';
+                });
+            });
+        }
+
+        // Initial mount and setup
+        (function init(){
+            document.getElementById('te').innerHTML = prayers.te;
+            document.getElementById('hi').innerHTML = prayers.hi;
+            const prefL = localStorage.getItem('sarvatra_lang');
+            if (prefL) switchLanguage(prefL);
+            const prefM = localStorage.getItem('sarvatra_meanings');
+            if (prefM === '1') { document.getElementById('meaningsSwitch').checked = true; toggleMeanings(); }
+            initializeTooltips();
+        })();
+
+        // Close modals on backdrop click
+        window.addEventListener('click', (e)=>{
+            if (e.target === document.getElementById('helpModal')) closeHelpModal();
+            if (e.target === document.getElementById('settingsModal')) closeSettingsModal();
+        });
+    </script>
+</body>
+</html>
